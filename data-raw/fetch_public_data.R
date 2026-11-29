@@ -8,7 +8,8 @@
 #     «Average annual number of new cases by primary site and five-year age
 #     group» og «Age-specific incidence rates per 100 000 person-years by
 #     primary site and five-year age group», menn, prostata (ICD-10 C61).
-#     Én rapport per 5-års periode.
+#     Én rapport per 5-års periode. Tekst fra tabellsidene lagres i
+#     data-raw/cin_text/ og tolkes av data-raw/parse_cin.R.
 #   * Statistisk sentralbyrå (SSB), PxWebApi: nasjonale befolkningsframskrivinger
 #     (menn etter ettårig alder, alternativ lav / hoved / høy).
 #
@@ -37,26 +38,6 @@ download_pdf <- function(url, dest) {
   ok <- !inherits(r, "try-error") && status_code(r) == 200 && file.size(dest) > 1e5
   if (!ok) unlink(dest)
   ok
-}
-
-num <- function(x) as.numeric(gsub(",", ".", gsub("[^0-9.,-]", "", x)))
-
-#' Find the prostate row in an age table on a page. Returns numeric vector and
-#' the age-group header found on that page.
-parse_age_table <- function(pages, title_regex) {
-  hits <- which(grepl(title_regex, pages, ignore.case = TRUE) &
-                  grepl("male", pages, ignore.case = TRUE) &
-                  !grepl("female", substr(pages, 1, 400), ignore.case = TRUE))
-  for (h in hits) {
-    lines <- strsplit(pages[h], "\n")[[1]]
-    pl <- grep("^\\s*(C61\\s+)?Prostate|Prostate\\s+C61|C61\\s+Prostate", lines, value = TRUE)
-    if (!length(pl)) next
-    hdr <- grep("0\\s*-\\s*4|00-04|0-04", lines, value = TRUE)[1]
-    vals <- regmatches(pl[1], gregexpr("[0-9]+[.,]?[0-9]*", pl[1]))[[1]]
-    vals <- vals[vals != "61"]                 # drop the ICD code
-    return(list(page = h, line = pl[1], header = hdr, values = num(vals)))
-  }
-  NULL
 }
 
 # Dump the text of the age-table pages so that parsing is transparent and

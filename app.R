@@ -2,8 +2,8 @@
 # Framskrivning av prostatakreft – Shiny-demo
 # Projecting prostate cancer incidence – Shiny demo
 #
-# All data are SIMULATED (see data-raw/simulate_data.R). No HUNT data, no real
-# individual-level data. / Alle data er simulerte.
+# Public aggregate data only: Cancer Registry of Norway (Cancer in Norway reports)
+# and Statistics Norway table 14740. See data-raw/fetch_public_data.R.
 # =============================================================================
 
 library(shiny)
@@ -15,10 +15,9 @@ invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 source("R/projection_functions.R")
 source("R/i18n.R")
 
-if (!file.exists("data/population.csv")) source("data-raw/simulate_data.R")
 inputs <- load_inputs("data")
 AGG <- aggregate_incidence(inputs$inc)
-FUTURE_PERIODS <- seq(2025, 2065, 5)
+FUTURE_PERIODS <- seq(2026, 2066, 5)
 TARGET <- max(FUTURE_PERIODS)
 LAST_OBS <- max(AGG$period)
 CUTS <- list(nordpred = c(0, .25, .5, .75, .75), none = c(0, 0, 0, 0, 0),
@@ -34,9 +33,10 @@ fmt <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = " ")
 
 # ---- UI ---------------------------------------------------------------------
 ui <- page_navbar(
-  title = "Framskrivning · prostatakreft i Trøndelag",
+  title = "Framskrivning · prostatakreft i Norge",
   theme = bs_theme(version = 5, bootswatch = "flatly", primary = "#1f5f8b"),
-  window_title = "Framskrivning prostatakreft Trøndelag",
+  window_title = "Framskrivning prostatakreft Norge",
+  fillable = FALSE,
   sidebar = sidebar(
     width = 300,
     radioButtons("lang", NULL, c("Norsk" = "no", "English" = "en"), inline = TRUE),
@@ -121,7 +121,7 @@ server <- function(input, output, session) {
                   choices = setNames(c("constant", "drift", "apc"),
                                      c(tr("m_constant"), tr("m_drift"), tr("m_apc"))),
                   selected = keep("method", "apc")),
-      sliderInput("n_periods", tr("in_nper"), min = 3, max = 6, value = keep("n_periods", 4), step = 1),
+      sliderInput("n_periods", tr("in_nper"), min = 3, max = 4, value = keep("n_periods", 4), step = 1),
       selectInput("cut", tr("in_cut"),
                   choices = setNames(c("nordpred", "none", "strong"),
                                      c(tr("cut_nordpred"), tr("cut_none"), tr("cut_strong"))),
@@ -159,7 +159,7 @@ server <- function(input, output, session) {
     tot
   })
 
-  obs_year <- reactive(aggregate(cases ~ year, data = inputs$inc, FUN = sum))
+  obs_year <- reactive({ o <- aggregate(cases ~ period, data = AGG, FUN = sum); data.frame(year = o$period + 2, cases = o$cases / 5) })
   obs_last <- reactive(sum(AGG$cases[AGG$period == LAST_OBS]) / 5)
 
   # ---- 1. Intro -------------------------------------------------------------
@@ -173,13 +173,13 @@ server <- function(input, output, session) {
   output$h_obs <- renderText(tr("h_obs"))
 
   output$p_pyramid <- renderPlot({
-    p <- inputs$pop[inputs$pop$alternative == input$alt & inputs$pop$year %in% c(2024, 2069), ]
+    p <- inputs$pop[inputs$pop$alternative == input$alt & inputs$pop$year %in% c(2026, 2070), ]
     p$age_group <- factor(p$age_group, levels = unique(inputs$pop$age_group))
     p$year <- factor(p$year)
     ggplot(p, aes(age_group, population / 1000, fill = year)) +
       geom_col(position = "dodge", width = 0.8) +
       coord_flip() +
-      scale_fill_manual(values = c("2024" = "#9fb7c9", "2069" = "#1f5f8b"), name = NULL) +
+      scale_fill_manual(values = c("2026" = "#9fb7c9", "2070" = "#1f5f8b"), name = NULL) +
       labs(x = NULL, y = tr("lab_thousand_men"))
   })
 
@@ -187,7 +187,7 @@ server <- function(input, output, session) {
     p <- inputs$pop[inputs$pop$age_group %in% c("70-74", "75-79", "80-84", "85+"), ]
     p <- aggregate(population ~ year + alternative, data = p, FUN = sum)
     ggplot(p, aes(year, population / 1000, colour = alternative)) +
-      geom_vline(xintercept = 2024.5, linetype = 2, colour = "grey60") +
+      geom_vline(xintercept = 2025.5, linetype = 2, colour = "grey60") +
       geom_line(linewidth = 1.1) +
       scale_colour_manual(values = POP_COLS, labels = c(H = tr("alt_H"), L = tr("alt_L"), M = tr("alt_M")),
                           name = NULL) +
@@ -206,9 +206,9 @@ server <- function(input, output, session) {
 
   output$p_obs <- renderPlot({
     ggplot(obs_year(), aes(year, cases)) +
-      annotate("rect", xmin = 2000, xmax = 2010, ymin = -Inf, ymax = Inf, alpha = .08, fill = "#d17a22") +
-      annotate("text", x = 2005, y = max(obs_year()$cases) * 1.04, label = tr("psa_era"), size = 3.6) +
-      geom_col(fill = "#1f5f8b", width = 0.8) +
+      geom_col(fill = "#1f5f8b", width = 4.2) +
+      geom_text(aes(label = fmt(cases)), vjust = -0.4, size = 3.8) +
+      scale_x_continuous(breaks = obs_year()$year, labels = period_label(obs_year()$year - 2)) +
       labs(x = NULL, y = tr("lab_cases_year"))
   })
 
@@ -278,12 +278,12 @@ server <- function(input, output, session) {
     comp <- rbind(comp, data.frame(method = rep(c("constant", "drift", "apc"), each = 1),
                                    mid = LAST_OBS + 2, cases = obs_last()))
     ggplot() +
-      geom_col(data = obs, aes(year, cases), fill = "grey75", width = 0.8) +
+      geom_col(data = obs, aes(year, cases), fill = "grey75", width = 4.2) +
       geom_ribbon(data = t, aes(mid, ymin = lower / 5, ymax = upper / 5), fill = "#1f5f8b", alpha = .18) +
       geom_line(data = comp, aes(mid, cases, colour = method), linewidth = 0.8, linetype = 2) +
       geom_line(data = t, aes(mid, cases / 5), colour = METH_COLS[input$method], linewidth = 1.6) +
       geom_point(data = t, aes(mid, cases / 5), colour = METH_COLS[input$method], size = 3) +
-      geom_vline(xintercept = 2024.5, linetype = 3) +
+      geom_vline(xintercept = 2025.5, linetype = 3) +
       scale_colour_manual(values = METH_COLS, name = NULL,
                           labels = c(constant = tr("m_constant"), drift = tr("m_drift"), apc = tr("m_apc"))) +
       labs(x = NULL, y = tr("lab_cases_year"), caption = tr("proj_caption")) +
@@ -330,9 +330,9 @@ server <- function(input, output, session) {
     tgt <- proj()[proj()$period == as.numeric(input$target), ]
     tgt <- tgt[match(AGE_GROUPS, as.character(tgt$age_group)), ]
     ref <- ref[match(AGE_GROUPS, as.character(ref$age_group)), ]
-    tp <- total_population(inputs$pop, input$alt)
+    # population size = men aged 40+ (person-years), reference vs target period
     d <- decompose_change(ref$rate, ref$person_years, tgt$rate, tgt$person_years,
-                          tp$population[tp$period == LAST_OBS], tp$population[tp$period == as.numeric(input$target)])
+                          sum(ref$person_years), sum(tgt$person_years))
     d$value <- d$value / 5
     d
   })
@@ -379,9 +379,9 @@ server <- function(input, output, session) {
   ASSUME <- default_burden_assumptions()
   tr_keys <- function() c(as = tr("tx_as"), rp = tr("tx_rp"), rt = tr("tx_rt"), adt = tr("tx_adt"), pal = tr("tx_pal"))
 
-  ann <- reactive(annual_cases(obs_year(), proj()))
+  ann <- reactive(annual_cases(AGG, proj()))
   prev <- reactive({ req(input$mort); prevalence_series(ann(), annual_mort = input$mort / 100, max_years = 20) })
-  bur <- reactive({ req(input$workup, input$fu, input$fu_cost); burden_table(ann(), prev(), c(2024, 2035, 2045, 2055, 2069), ASSUME,
+  bur <- reactive({ req(input$workup, input$fu, input$fu_cost); burden_table(ann(), prev(), c(2023, 2033, 2043, 2053, 2068), ASSUME,
                                workup_nok = input$workup, followups_per_prev = input$fu,
                                cost_followup_nok = input$fu_cost) })
 
@@ -396,7 +396,7 @@ server <- function(input, output, session) {
     d <- rbind(data.frame(year = a$year, value = a$cases, what = tr("lab_new")),
                data.frame(year = pv$year, value = pv$prevalence / 10, what = tr("lab_prev10")))
     ggplot(d, aes(year, value, colour = what)) +
-      geom_vline(xintercept = 2024.5, linetype = 3) +
+      geom_vline(xintercept = 2025.5, linetype = 3) +
       geom_line(linewidth = 1.2) +
       scale_colour_manual(values = c("#d17a22", "#1f5f8b"), name = NULL) +
       labs(x = NULL, y = NULL) + expand_limits(y = 0)
@@ -472,7 +472,7 @@ server <- function(input, output, session) {
   output$h_val <- renderText(tr("h_val"))
   output$h_val_tab <- renderText(tr("h_val_tab"))
   bt <- reactive({ req(input$n_periods, input$cut); do.call(rbind, lapply(c("constant", "drift", "apc"), function(mm)
-    backtest(AGG, mm, n_periods = input$n_periods, holdout = 2, cut = CUTS[[input$cut]]))) })
+    backtest(AGG, mm, n_periods = 3, holdout = 1, cut = CUTS[[input$cut]]))) })
 
   output$p_val <- renderPlot({
     b <- bt()

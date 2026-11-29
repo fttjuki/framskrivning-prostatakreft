@@ -19,7 +19,8 @@ AGE_GROUPS <- c("40-44", "45-49", "50-54", "55-59", "60-64", "65-69",
                 "70-74", "75-79", "80-84", "85+")
 AGE_MID    <- setNames(c(seq(42, 82, 5), 87), AGE_GROUPS)
 
-period_of <- function(year) 5 * floor(year / 5)          # 1995, 2000, ...
+PERIOD_ORIGIN <- 2001   # periods 2001-2005, 2006-2010, ... as in Cancer in Norway
+period_of <- function(year) PERIOD_ORIGIN + 5 * floor((year - PERIOD_ORIGIN) / 5)
 period_label <- function(p) paste0(p, "-", p + 4)
 
 # ---- Data preparation -------------------------------------------------------
@@ -253,20 +254,16 @@ backtest <- function(agg, method, n_periods = 4, holdout = 2,
 
 # ---- Healthcare burden ------------------------------------------------------
 
-#' Annual series: observed cases up to the last observed year, then projected
-#' period averages linearly interpolated between period midpoints.
-annual_cases <- function(obs_year, proj_period) {
+#' Annual series of new cases: observed and projected 5-year period averages,
+#' placed at period midpoints and linearly interpolated between them.
+annual_cases <- function(agg, proj_period) {
+  obs <- aggregate(cases ~ period, data = agg, FUN = sum)
   pa <- aggregate(cases ~ period, data = proj_period, FUN = sum)
-  last_obs <- max(obs_year$year)
-  # anchor: mean of the last observed 5-year period at its midpoint
-  anchor_p <- period_of(last_obs)
-  anchor <- mean(obs_year$cases[period_of(obs_year$year) == anchor_p])
-  x <- c(anchor_p + 2, pa$period + 2)
-  y <- c(anchor, pa$cases / 5)
-  fut_years <- (last_obs + 1):(max(pa$period) + 4)
-  rbind(data.frame(year = obs_year$year, cases = obs_year$cases, type = "observed"),
-        data.frame(year = fut_years, cases = approx(x, y, xout = fut_years, rule = 2)$y,
-                   type = "projected"))
+  x <- c(obs$period, pa$period) + 2
+  y <- c(obs$cases, pa$cases) / 5
+  yrs <- min(x):max(x)
+  data.frame(year = yrs, cases = approx(x, y, xout = yrs)$y,
+             type = ifelse(yrs <= max(obs$period) + 2, "observed", "projected"))
 }
 
 #' Limited-duration prevalence: people alive with a prostate cancer diagnosis

@@ -8,16 +8,16 @@ check <- function(cond, msg) {
 
 x <- load_inputs("data")
 agg <- aggregate_incidence(x$inc)
-fp <- seq(2025, 2065, 5)
+fp <- seq(2026, 2066, 5)
 fpy <- future_person_years(x$pop, "M", fp)
 
 # 1. Constant-rate projection equals manual rate × person-years
 m <- fit_projection_model(agg, "constant")
 pr <- run_projection(m, fpy)
 last <- agg[agg$period == max(agg$period), ]
-manual <- sum((last$cases / last$person_years)[match(fpy$age_group[fpy$period == 2025], last$age_group)] *
-                fpy$person_years[fpy$period == 2025])
-check(abs(sum(pr$cases[pr$period == 2025]) - manual) < 1e-6, "constant rates = rate x person-years")
+manual <- sum((last$cases / last$person_years)[match(fpy$age_group[fpy$period == 2026], last$age_group)] *
+                fpy$person_years[fpy$period == 2026])
+check(abs(sum(pr$cases[pr$period == 2026]) - manual) < 1e-6, "constant rates = rate x person-years")
 
 # 2. Decomposition components add up
 d <- decompose_change(r0 = c(1, 2), P0 = c(10, 10), r1 = c(1.5, 2.5), P1 = c(12, 20),

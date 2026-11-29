@@ -1,9 +1,9 @@
-# Framskrivning av prostatakreft i Trøndelag 2025–2070
+# Framskrivning av prostatakreft i Norge 2026–2070
 
-*Projecting prostate cancer incidence and health-service burden in Trøndelag, Norway – an interactive R Shiny demonstration.*
+*Projecting prostate cancer incidence and health-service burden in Norway – an interactive R Shiny app built on public data.*
 
-> **Alle data i dette repoet er simulerte.** Ingen HUNT-data og ingen persondata er brukt eller publisert.
-> **All data in this repository are simulated.** No HUNT data and no individual-level data are used or published.
+> **Kun offentlige, aggregerte data.** Kreftregisteret (*Cancer in Norway*) og SSB. Ingen persondata.
+> **Public aggregate data only.** Cancer Registry of Norway (*Cancer in Norway*) and Statistics Norway. No individual-level data.
 
 ---
 
@@ -11,25 +11,45 @@
 
 ### Hva er dette?
 En Shiny-app som viser trinn for trinn hvordan man gjør en **framskrivning** av kreftforekomst på befolkningsnivå:
-hvor mange menn i Trøndelag som vil få prostatakreft fram mot 2070, hvor mange som vil leve med sykdommen,
+hvor mange menn i Norge som vil få prostatakreft fram mot 2070, hvor mange som vil leve med sykdommen,
 og hva det betyr for helsetjenesten (behandlinger, kontroller, kostnader).
 
 **Framskrivning ≠ prediksjon.** Individuell prediksjon svarer på «hva er risikoen for denne mannen?».
 Framskrivning svarer på «hvor mange tilfeller får befolkningen i 2040?» og drives av aldring,
 befolkningsvekst og endringer i risiko og diagnostikk.
 
+### Hovedfunn (hovedalternativet, Nordpred-lignende modell)
+* 2021–25: **5 344** nye tilfeller per år (observert).
+* 2066–70: rundt **7 900** per år (95 % prediksjonsintervall ca. 6 300–10 000), dvs. nesten 50 % flere.
+* Aldersspesifikke rater toppet seg i 2011–15 og har falt siden – økningen skyldes **aldring**, ikke økt risiko.
+
+### Data
+| Inndata | Kilde | Fil |
+|---|---|---|
+| Nye tilfeller og aldersspesifikke rater, menn, prostata (C61), 5-års aldersgrupper, 2006–10, 2011–15, 2016–20, 2021–25 | Kreftregisteret / FHI, *Cancer in Norway* 2010, 2015, 2020, 2025 | `data/incidence.csv` |
+| Framskrevet antall menn etter ettårig alder 2026–2070, alternativ LLL / MMM / HHH | SSB tabell 14740 (PxWebApi) | `data/population.csv` |
+
+Dataene hentes automatisk med GitHub Actions (*Actions → Fetch public data → Run workflow*):
+1. `data-raw/fetch_public_data.R` laster ned rapportene (lenker i `data-raw/cin_sources.csv`), lagrer teksten fra tabellsidene i
+   `data-raw/cin_text/`, og henter SSB-tabellen.
+2. `data-raw/parse_cin.R` leser tabellene og lager `data/incidence.csv`. Personår = tilfeller / rate × 100 000.
+
+Alt er sporbart: tallene i `data/incidence.csv` kan sjekkes mot tekstfilene og mot rapportene.
+Begrensninger: personår for de minste cellene er omtrentlige (ratene er avrundet); 2001–05-rapporten kunne ikke leses maskinelt,
+så modellene bruker fire perioder.
+
 ### Innhold i appen
 | Fane | Hva den viser |
 |---|---|
 | 1 · Intro | Framskrivning vs. prediksjon, de fem trinnene |
-| 2 · Data | Befolkning (SSB-stil L/M/H-alternativer), observerte aldersspesifikke rater 1995–2024 |
+| 2 · Data | Befolkning (SSB L/M/H), observerte aldersspesifikke rater 2006–2025 |
 | 3 · Modell | Konstante rater, Poisson alder-drift, Nordpred-lignende alder-drift-kohort (APC) med demping av trend |
-| 4 · Resultater | Framskrevne tilfeller 2025–2069 med 95 % prediksjonsintervall (parametrisk bootstrap) |
+| 4 · Resultater | Framskrevne tilfeller 2026–2070 med 95 % prediksjonsintervall (parametrisk bootstrap) |
 | 5 · Dekomponering | Endring fordelt på befolkningsvekst, aldring og risikoendring (Bray & Møller 2006) |
-| 6 · Helsetjenestebyrde | Behandlinger, 20-års prevalens, kontroller og grove kostnader (justerbare antakelser) |
+| 6 · Helsetjenestebyrde | Behandlinger, 20-års prevalens, kontroller og grove kostnader (justerbare, illustrative antakelser) |
 | 7 · Scenarier | 3 metoder × 3 befolkningsalternativer × 3 risikoscenarier |
-| 8 · Validering | Tilbaketesting: tilpasset t.o.m. 2014, framskrevet 2015–24 |
-| 9 · Om | Data, personvern, referanser |
+| 8 · Validering | Tilbaketesting: tilpasset 2006–2020, framskrevet 2021–25 |
+| 9 · Om | Data, kilder, referanser |
 
 Appen kan veksles mellom **norsk og engelsk**.
 
@@ -42,74 +62,53 @@ Tester: `Rscript tests/test_projection.R`
 
 ### Publiser på shinyapps.io (gratis konto)
 1. Lag konto på <https://www.shinyapps.io> og gå til *Account → Tokens → Show → Copy to clipboard*.
-2. I R:
+2. I R, fra rotmappa i repoet:
 ```r
 install.packages("rsconnect")
 rsconnect::setAccountInfo(name = "<kontonavn>", token = "<token>", secret = "<secret>")
-rsconnect::deployApp(appName = "framskrivning-prostatakreft-trondelag",
+rsconnect::deployApp(appName = "framskrivning-prostatakreft",
                      appFiles = c("app.R", "R", "data"))
 ```
-3. Lenken blir `https://<kontonavn>.shinyapps.io/framskrivning-prostatakreft-trondelag/` – den kan deles med arbeidsgivere.
+3. Lenken blir `https://<kontonavn>.shinyapps.io/framskrivning-prostatakreft/` og kan deles med arbeidsgivere.
 
 Token og secret skal **aldri** legges i repoet (`.Renviron` og `rsconnect/` er i `.gitignore`).
-
-### Bruke ekte data
-| Inndata | Offentlig kilde | Format (`data/*.csv`) |
-|---|---|---|
-| Insidens | Kreftregisteret (Statistikkbank, *Cancer in Norway*), NORDCAN | `year, age_group, cases, person_years` |
-| Befolkning | SSB tabell 14288 (framskrevet folkemengde etter region, kjønn, alder; alternativ LLML / MMMM / HHMH) og 07459 (historisk) | `year, age_group, population, alternative` (L/M/H) |
-
-Bytt ut de to CSV-filene og start appen på nytt. Aldersgrupper: `0-4`, …, `80-84`, `85+`.
-
-### HUNT-data
-Ekte HUNT-data forlater **aldri** HUNT Cloud. `hunt-cloud/hunt_cloud_template.R` viser hvordan HUNT-baserte
-rater (HUNT koblet til Kreftregisteret) kan lages og brukes i framskrivningen *inne i* HUNT Cloud.
-Kun aggregerte resultater som er godkjent etter HUNTs eksportrutiner (små celler skjult) kan tas ut.
-Merk at HUNT-deltakere er friskere enn befolkningen og dekker Nord-Trøndelag, så HUNT-rater bør kalibreres
-mot Kreftregisteret før man framskriver for hele Trøndelag.
 
 ---
 
 ## English
 
-### What is this?
-A Shiny app demonstrating, step by step, how to **project** cancer incidence at population level:
-how many men in Trøndelag will be diagnosed with prostate cancer up to 2070, how many will live with the
-disease, and what this means for health services.
-
 ### Methods
-* **Constant rates:** latest age-specific rates × projected population (demography-only reference).
+* **Constant rates:** latest age-specific rates (2021–25) × projected population (demography-only reference).
 * **Poisson age-drift:** `log E[cases] = log(PY) + α_age + δ·period`.
-* **Nordpred-like APC:** `log E[cases] = log(PY) + α_age + δ·period + γ_cohort` with cohort curvature
-  constrained to zero sum and zero slope (so drift is identifiable), fitted to the last 4 five-year periods,
-  extreme cohorts pooled, drift damped in the future (0/25/50/75 % — Nordpred "cuttrend").
-  Simplification: log link instead of Nordpred's power-5 link.
+* **Nordpred-like APC:** `log E[cases] = log(PY) + α_age + δ·period + γ_cohort`, with cohort curvature
+  constrained to zero sum and zero slope (so drift is identifiable), extreme cohorts pooled, and drift damped
+  in future periods (0/25/50/75 % — Nordpred "cuttrend"). Simplification: log link instead of Nordpred's power-5 link.
 * **Uncertainty:** parametric bootstrap of model coefficients (variance scaled by Pearson over-dispersion)
-  plus Poisson/negative-binomial noise. Population uncertainty is handled by L/M/H alternatives.
-* **Decomposition:** change split into population size, ageing and risk (Bray & Møller 2006).
+  plus Poisson/negative-binomial noise. Population uncertainty is shown with the SSB low/main/high alternatives.
+* **Decomposition:** change split into population size (men 40+), ageing and risk (Bray & Møller 2006).
 * **Burden:** treatment mix, 20-year limited-duration prevalence, follow-up visits and costs
   (**illustrative** assumptions, editable in the app).
-* **Back-testing:** fit to 1995–2014, project 2015–24, compare. In the simulated data, trend models fitted
-  across the PSA-testing wave overshoot – the classic prostate-cancer projection pitfall.
+* **Back-testing:** fit to 2006–2020, project 2021–25 with known person-years, compare with observed.
 
 ### Repository structure
 ```
-app.R                         Shiny app
-R/projection_functions.R      projection, bootstrap, decomposition, burden, back-test
-R/i18n.R                      Norwegian / English text
-data/                         simulated inputs (CSV)
-data-raw/simulate_data.R      how the simulated data were generated
-hunt-cloud/                   template to run inside HUNT Cloud (no data)
-tests/test_projection.R       sanity tests
+app.R                          Shiny app
+R/projection_functions.R       projection, bootstrap, decomposition, burden, back-test
+R/i18n.R                       Norwegian / English text
+data/                          inputs used by the app (CSV)
+data-raw/fetch_public_data.R   downloads reports + SSB table (run by GitHub Actions)
+data-raw/parse_cin.R           parses report tables into data/incidence.csv
+data-raw/cin_text/             text of the report table pages (audit trail)
+.github/workflows/             "Fetch public data" workflow
+tests/test_projection.R        sanity tests
 ```
 
 ### References
+* Cancer Registry of Norway / Norwegian Institute of Public Health. *Cancer in Norway* 2010, 2015, 2020, 2025.
+* Statistics Norway (SSB). Table 14740: Projected population 1 January by sex, age, immigrant category, alternative and year.
 * Møller B, Fekjær H, Hakulinen T, et al. Prediction of cancer incidence in the Nordic countries: empirical comparison of different approaches. *Stat Med* 2003;22:2751–66.
 * Møller B, Fekjær H, Hakulinen T, et al. Prediction of cancer incidence in the Nordic countries up to the year 2020. *Eur J Cancer Prev* 2002;11 Suppl 1:S1–96.
 * Bray F, Møller B. Predicting the future burden of cancer. *Nat Rev Cancer* 2006;6:63–74.
-* Cancer Registry of Norway. *Cancer in Norway* (annual report).
-* Statistics Norway (SSB). National population projections, table 14288.
-* NORDCAN – Cancer statistics for the Nordic countries (IARC).
 
 ### Author
-Tingting Feng – epidemiologist / biostatistician, NTNU. Licence: MIT.
+Tingting Feng – epidemiologist / biostatistician, NTNU. Code licence: MIT. Data belong to their sources.

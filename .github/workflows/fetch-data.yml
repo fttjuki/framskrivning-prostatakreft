@@ -20,6 +20,8 @@ jobs:
         run: Rscript -e 'install.packages(c("pdftools","httr","jsonlite"))'
       - name: Fetch data
         run: Rscript data-raw/fetch_public_data.R
+      - name: Parse Cancer in Norway tables
+        run: Rscript data-raw/parse_cin.R
       - name: Upload log artefacts
         uses: actions/upload-artifact@v4
         with:

@@ -23,14 +23,14 @@ TXT <- list(
   alt_M = c(no = "Middels (M)", en = "Main (M)"),
   alt_H = c(no = "Høy (H)", en = "High (H)"),
   sidebar_note = c(
-    no = "<b>Alle data er simulerte.</b> Ingen HUNT-data og ingen persondata. Nivåene ligner offentlig publiserte tall for Trøndelag, men er ikke offisielle.",
-    en = "<b>All data are simulated.</b> No HUNT data and no individual data. Levels resemble published figures for Trøndelag but are not official."),
+    no = "<b>Kun offentlige, aggregerte data:</b> Kreftregisteret (<i>Cancer in Norway</i> 2010–2025) og SSB tabell 14740. Ingen persondata.",
+    en = "<b>Public aggregate data only:</b> Cancer Registry of Norway (<i>Cancer in Norway</i> 2010–2025) and Statistics Norway table 14740. No individual data."),
 
   # ---- Intro ----------------------------------------------------------------
   intro_html = c(
     no = '
 <div class="container-fluid" style="max-width:980px">
-<h2>Hvor mange vil få prostatakreft i Trøndelag fram mot 2070?</h2>
+<h2>Hvor mange menn i Norge vil få prostatakreft fram mot 2070?</h2>
 <p class="lead">Denne appen viser trinn for trinn hvordan man gjør en <b>framskrivning</b> av kreftforekomst:
 hvor mange nye tilfeller, hvor mange som lever med sykdommen, og hva det betyr for helsetjenesten.</p>
 <h4>Framskrivning er ikke det samme som prediksjon</h4>
@@ -52,12 +52,12 @@ hvor mange nye tilfeller, hvor mange som lever med sykdommen, og hva det betyr f
 <li><b>Helsetjenestebyrde, scenarier og validering</b> – behandlinger, kontroller og kostnader; følsomhet for antakelser; tilbaketesting.</li>
 </ol>
 <p>Bruk menyen til venstre for å endre metode, befolkningsalternativ og scenario. Alle figurer oppdateres.</p>
-<div class="alert alert-warning"><b>Merk:</b> Alle tall i appen er <b>simulerte</b> for demonstrasjon. Ekte HUNT-data forlater aldri HUNT Cloud.
-Se fanen <i>Om</i> for hvordan metoden kan kjøres med ekte data.</div>
+<div class="alert alert-info"><b>Data:</b> Alle tall bygger på <b>offentlige, aggregerte data</b>: Kreftregisterets årsrapporter <i>Cancer in Norway</i>
+(prostatakreft, ICD-10 C61, 2006–2025) og SSBs nasjonale befolkningsframskrivinger (tabell 14740). Se fanen <i>Om</i> for kilder.</div>
 </div>',
     en = '
 <div class="container-fluid" style="max-width:980px">
-<h2>How many men in Trøndelag will get prostate cancer up to 2070?</h2>
+<h2>How many men in Norway will get prostate cancer up to 2070?</h2>
 <p class="lead">This app shows step by step how to make a <b>projection</b> of cancer incidence:
 how many new cases, how many people living with the disease, and what it means for health services.</p>
 <h4>Projection is not the same as prediction</h4>
@@ -79,22 +79,24 @@ how many new cases, how many people living with the disease, and what it means f
 <li><b>Health-service burden, scenarios and validation</b> – treatments, follow-up and costs; sensitivity; back-testing.</li>
 </ol>
 <p>Use the panel on the left to change method, population alternative and scenario. All figures update.</p>
-<div class="alert alert-warning"><b>Note:</b> All numbers are <b>simulated</b> for demonstration. Real HUNT data never leave HUNT Cloud.
-See the <i>About</i> tab for how to run the method on real data.</div>
+<div class="alert alert-info"><b>Data:</b> All numbers are based on <b>public aggregate data</b>: the annual reports from the Cancer Registry of Norway, <i>Cancer in Norway</i>
+(prostate cancer, ICD-10 C61, 2006–2025) and the national population projections from Statistics Norway (table 14740). See the <i>About</i> tab for sources.</div>
 </div>'),
 
   # ---- Data -----------------------------------------------------------------
   data_html = c(
-    no = '<p class="mt-2">To inndata trengs: <b>(1)</b> antall nye tilfeller og personår per 5-års aldersgruppe og kalenderperiode (1995–2024), og
-<b>(2)</b> framskrevet befolkning per aldersgruppe og år (2025–2069) i tre alternativer, slik SSB publiserer (lav / middels / høy).
-Legg merke til at antallet menn over 70 år øker med rundt 60 % fram mot 2069 – det er hovedgrunnen til at kreftforekomsten vil øke.</p>',
-    en = '<p class="mt-2">Two inputs are needed: <b>(1)</b> new cases and person-years by 5-year age group and calendar period (1995–2024), and
-<b>(2)</b> projected population by age group and year (2025–2069) in three alternatives, as Statistics Norway publishes them (low / main / high).
-Note that the number of men aged 70+ grows by about 60 % up to 2069 – the main reason incidence will rise.</p>'),
-  h_pyr = c(no = "Menn i Trøndelag etter alder, 2024 og 2069", en = "Men in Trøndelag by age, 2024 and 2069"),
-  h_pop70 = c(no = "Menn 70 år og eldre: tre befolkningsalternativer", en = "Men aged 70+: three population alternatives"),
+    no = '<p class="mt-2">To inndata trengs: <b>(1)</b> gjennomsnittlig årlig antall nye tilfeller og aldersspesifikke rater per 5-års aldersgruppe for
+2006–10, 2011–15, 2016–20 og 2021–25 (Kreftregisteret, <i>Cancer in Norway</i>; personår = tilfeller / rate), og
+<b>(2)</b> framskrevet antall menn per aldersgruppe og år 2026–2070 fra SSB (tabell 14740), alternativene lav (LLL), hoved (MMM) og høy (HHH).
+Antallet menn over 70 år øker kraftig – det er hovedgrunnen til at antallet krefttilfeller vil øke.</p>',
+    en = '<p class="mt-2">Two inputs are needed: <b>(1)</b> average annual new cases and age-specific rates by 5-year age group for
+2006–10, 2011–15, 2016–20 and 2021–25 (Cancer Registry of Norway, <i>Cancer in Norway</i>; person-years = cases / rate), and
+<b>(2)</b> projected number of men by age group and year 2026–2070 from Statistics Norway (table 14740), alternatives low (LLL), main (MMM) and high (HHH).
+The number of men aged 70+ rises sharply – the main reason case numbers will increase.</p>'),
+  h_pyr = c(no = "Menn i Norge etter alder, 2026 og 2070 (SSB)", en = "Men in Norway by age, 2026 and 2070 (SSB)"),
+  h_pop70 = c(no = "Menn 70 år og eldre: tre alternativer (SSB)", en = "Men aged 70+: three alternatives (SSB)"),
   h_rates = c(no = "Observert insidens etter alder og periode", en = "Observed incidence by age and period"),
-  h_obs = c(no = "Nye tilfeller per år (observert, simulert)", en = "New cases per year (observed, simulated)"),
+  h_obs = c(no = "Nye tilfeller per år, gjennomsnitt per periode", en = "New cases per year, average per period"),
   lab_thousand_men = c(no = "Tusen menn", en = "Thousand men"),
   lab_thousand_men70 = c(no = "Tusen menn 70+", en = "Thousand men 70+"),
   lab_age = c(no = "Alder", en = "Age"),
@@ -105,12 +107,12 @@ Note that the number of men aged 70+ grows by about 60 % up to 2069 – the main
   # ---- Model ----------------------------------------------------------------
   model_html_constant = c(
     no = '<h4 class="mt-2">Metode: konstante rater</h4>
-<p>Den enkleste framskrivningen: aldersspesifikke rater fra siste periode (2020–24) holdes uendret, og ganges med framtidig befolkning:</p>
-<p style="font-family:monospace">Tilfeller(a, p) = rate<sub>2020–24</sub>(a) × befolkning(a, p)</p>
+<p>Den enkleste framskrivningen: aldersspesifikke rater fra siste periode (2021–25) holdes uendret, og ganges med framtidig befolkning:</p>
+<p style="font-family:monospace">Tilfeller(a, p) = rate<sub>2021–25</sub>(a) × befolkning(a, p)</p>
 <p>Alt som endrer seg er da <b>antallet og alderen på mennene</b>. Dette er et godt referansepunkt («hva skjer bare pga. demografi?»).</p>',
     en = '<h4 class="mt-2">Method: constant rates</h4>
-<p>The simplest projection: age-specific rates from the last period (2020–24) are kept unchanged and multiplied by the future population:</p>
-<p style="font-family:monospace">Cases(a, p) = rate<sub>2020–24</sub>(a) × population(a, p)</p>
+<p>The simplest projection: age-specific rates from the last period (2021–25) are kept unchanged and multiplied by the future population:</p>
+<p style="font-family:monospace">Cases(a, p) = rate<sub>2021–25</sub>(a) × population(a, p)</p>
 <p>Only the <b>number and age of men</b> changes. A good reference point ("what happens due to demography alone?").</p>'),
   model_html_drift = c(
     no = '<h4 class="mt-2">Metode: Poisson alder-drift</h4>
@@ -154,9 +156,9 @@ because a trend rarely continues unchanged for 40 years.</p>'),
     en = "Drift is the common annual change in risk after adjusting for age (and cohort). Over-dispersion > 1 means more variation than Poisson assumes – typical for prostate cancer because of PSA testing."),
 
   # ---- Results --------------------------------------------------------------
-  vb1 = c(no = "Tilfeller per år, 2020–24 (observert)", en = "Cases per year, 2020–24 (observed)"),
-  vb2 = c(no = "Tilfeller per år, 2065–69 (framskrevet)", en = "Cases per year, 2065–69 (projected)"),
-  vb3 = c(no = "Endring fra 2020–24 til 2065–69", en = "Change 2020–24 to 2065–69"),
+  vb1 = c(no = "Tilfeller per år, 2021–25 (observert)", en = "Cases per year, 2021–25 (observed)"),
+  vb2 = c(no = "Tilfeller per år, 2066–70 (framskrevet)", en = "Cases per year, 2066–70 (projected)"),
+  vb3 = c(no = "Endring fra 2021–25 til 2066–70", en = "Change 2021–25 to 2066–70"),
   h_proj = c(no = "Observerte og framskrevne tilfeller per år", en = "Observed and projected cases per year"),
   proj_caption = c(no = "Grå søyler: observert. Tykk linje + bånd: valgt metode med 95 % prediksjonsintervall. Stiplet: de tre metodene sammenlignet.",
                    en = "Grey bars: observed. Thick line + band: selected method with 95 % prediction interval. Dashed: the three methods compared."),
@@ -173,12 +175,12 @@ because a trend rarely continues unchanged for 40 years.</p>'),
   # ---- Decomposition --------------------------------------------------------
   dec_html = c(
     no = '<p class="mt-2">Økningen i antall tilfeller deles i tre deler (Bray &amp; Møller 2006):
-<b>befolkningsstørrelse</b> (flere menn, samme aldersfordeling), <b>aldring</b> (samme rater, ny aldersfordeling) og
+<b>befolkningsstørrelse</b> (flere menn 40+, samme aldersfordeling), <b>aldring</b> (samme rater, ny aldersfordeling) og
 <b>risiko</b> (endrede aldersspesifikke rater). Dette er nøkkelen for forebygging: bare risikodelen kan påvirkes av forebyggende tiltak.</p>',
     en = '<p class="mt-2">The change in case numbers is split into three parts (Bray &amp; Møller 2006):
-<b>population size</b> (more men, same age structure), <b>ageing</b> (same rates, new age structure) and
+<b>population size</b> (more men aged 40+, same age structure), <b>ageing</b> (same rates, new age structure) and
 <b>risk</b> (changed age-specific rates). This matters for prevention: only the risk part can be influenced by preventive action.</p>'),
-  h_dec = c(no = "Fra 2020–24 til valgt periode", en = "From 2020–24 to selected period"),
+  h_dec = c(no = "Fra 2021–25 til valgt periode", en = "From 2021–25 to selected period"),
   h_dec_txt = c(no = "Tolkning", en = "Interpretation"),
   dec_size = c(no = "Befolkningsvekst", en = "Population size"),
   dec_age = c(no = "Aldring", en = "Ageing"),
@@ -213,13 +215,13 @@ because a trend rarely continues unchanged for 40 years.</p>'),
   col_curative = c(no = "Operasjon + stråling", en = "Surgery + radiotherapy"),
   col_fu = c(no = "Kontroller", en = "Follow-up visits"),
   col_cost = c(no = "Kostnad (mill. NOK)", en = "Cost (million NOK)"),
-  col_vs2024 = c(no = "vs. 2024", en = "vs. 2024"),
+  col_vs2024 = c(no = "vs. 2023", en = "vs. 2023"),
   lab_new = c(no = "Nye tilfeller per år", en = "New cases per year"),
   lab_prev10 = c(no = "Lever med diagnose (÷ 10)", en = "Living with diagnosis (÷ 10)"),
   lab_treat = c(no = "Pasienter per år etter primærbehandling", en = "Patients per year by primary treatment"),
   bur_text = c(
-    no = "Prevalens: Σ tilfeller(år − k) × (1 − dødelighet)<sup>k</sup>, k = 0…19. Kostnad = utredning + primærbehandling for nye tilfeller + kontroller for alle som lever med diagnosen. Faste 2024-priser, ingen diskontering.",
-    en = "Prevalence: Σ cases(year − k) × (1 − mortality)<sup>k</sup>, k = 0…19. Cost = work-up + primary treatment for new cases + follow-up for everyone living with the diagnosis. Fixed 2024 prices, no discounting."),
+    no = "Prevalens: Σ tilfeller(år − k) × (1 − dødelighet)<sup>k</sup>, k = 0…19. Kostnad = utredning + primærbehandling for nye tilfeller + kontroller for alle som lever med diagnosen. Faste priser, ingen diskontering. År = midtpunkt i 5-års perioder (2023 = 2021–25).",
+    en = "Prevalence: Σ cases(year − k) × (1 − mortality)<sup>k</sup>, k = 0…19. Cost = work-up + primary treatment for new cases + follow-up for everyone living with the diagnosis. Fixed prices, no discounting. Years are period midpoints (2023 = 2021–25)."),
 
   # ---- Scenarios ------------------------------------------------------------
   scen_html = c(
@@ -230,29 +232,31 @@ mye resultatet avhenger av antakelsene.</p>',
 (−1 %, 0 % and +1 % extra change per year, e.g. less PSA testing, unchanged practice, or organised screening). The spread shows how much
 the result depends on assumptions.</p>'),
   h_scen = c(no = "Tilfeller per år under ulike scenarier", en = "Cases per year under different scenarios"),
-  h_scen_tab = c(no = "Tilfeller per år i 2065–69", en = "Cases per year in 2065–69"),
+  h_scen_tab = c(no = "Tilfeller per år i 2066–70", en = "Cases per year in 2066–70"),
   lab_extra_risk = c(no = "Ekstra risiko", en = "Extra risk"),
-  scen_caption = c(no = "Prikket horisontal linje: observert nivå 2020–24.", en = "Dotted horizontal line: observed level 2020–24."),
+  scen_caption = c(no = "Prikket horisontal linje: observert nivå 2021–25.", en = "Dotted horizontal line: observed level 2021–25."),
 
   # ---- Validation -----------------------------------------------------------
   val_html = c(
-    no = '<p class="mt-2"><b>Tilbaketesting:</b> modellene tilpasses data t.o.m. 2014, og framskriver 2015–24 med <i>kjent</i> befolkning.
-Da ser vi hvor godt hver metode ville ha truffet. Dette er den beste måten å velge metode på.</p>',
-    en = '<p class="mt-2"><b>Back-testing:</b> models are fitted to data up to 2014 and project 2015–24 using the <i>known</i> population.
-This shows how well each method would have performed – the best way to choose a method.</p>'),
-  h_val = c(no = "Observert (søyler) og framskrevet (punkter), 2015–24", en = "Observed (bars) and projected (points), 2015–24"),
+    no = '<p class="mt-2"><b>Tilbaketesting:</b> modellene tilpasses data for 2006–2020 og framskriver 2021–25 med <i>kjent</i> befolkning (personår).
+Da ser vi hvor godt hver metode ville ha truffet. Med bare fire perioder er dette en enkel test, men det er den beste måten å velge metode på.</p>',
+    en = '<p class="mt-2"><b>Back-testing:</b> models are fitted to 2006–2020 and project 2021–25 using the <i>known</i> population (person-years).
+This shows how well each method would have performed. With only four periods it is a simple test, but it is the best way to choose a method.</p>'),
+  h_val = c(no = "Observert (søyle) og framskrevet (punkter), 2021–25", en = "Observed (bar) and projected (points), 2021–25"),
   h_val_tab = c(no = "Feil i tilbaketesting", en = "Back-test error"),
   col_obs = c(no = "Observert", en = "Observed"),
   col_pred = c(no = "Framskrevet", en = "Projected"),
   col_err = c(no = "Feil", en = "Error"),
-  val_caption = c(no = "Modeller tilpasset 1995–2014.", en = "Models fitted to 1995–2014."),
+  val_caption = c(no = "Modeller tilpasset 2006–2020.", en = "Models fitted to 2006–2020."),
   val_text = c(
-    no = '<div class="alert alert-info"><b>Lærdom for prostatakreft:</b> trendmodeller tilpasset en periode med kraftig økning i PSA-testing
-(ca. 2000–2010) overvurderer framtiden, fordi «trenden» skyldes diagnostikk, ikke risiko. Derfor brukes demping av trend, flere metoder side om side,
-og scenarier. Dette er et typisk diskusjonspunkt i et intervju.</div>',
-    en = '<div class="alert alert-info"><b>Lesson for prostate cancer:</b> trend models fitted to a period with a strong rise in PSA testing
-(about 2000–2010) overestimate the future, because the "trend" reflects diagnostics, not risk. Hence trend damping, several methods side by side,
-and scenarios. A typical discussion point in an interview.</div>'),
+    no = '<div class="alert alert-info"><b>Lærdom for prostatakreft:</b> aldersspesifikke rater toppet seg i 2011–15 (PSA-testing) og har falt siden,
+særlig blant de eldste. Likevel øker <i>antallet</i> tilfeller, fordi det blir flere eldre menn. Konstante rater overvurderer derfor 2021–25 mest,
+mens trendmodellene, som fanger noe av nedgangen, bommer litt mindre. Om nedgangen fortsetter (endret PSA-praksis, MR før biopsi, mulig organisert testing) er det viktigste usikre
+spørsmålet – derfor demping av trend, flere metoder side om side og scenarier.</div>',
+    en = '<div class="alert alert-info"><b>Lesson for prostate cancer:</b> age-specific rates peaked in 2011–15 (PSA testing) and have fallen since,
+especially among the oldest men. Yet the <i>number</i> of cases keeps rising because there are more older men. Constant rates therefore overestimate
+2021–25 the most, while the trend models, which capture part of the decline, miss by a little less. Whether the decline continues (changing PSA practice, MRI before biopsy, possible organised
+testing) is the key uncertainty – hence trend damping, several methods side by side, and scenarios.</div>'),
 
   # ---- About ----------------------------------------------------------------
   about_html = c(
@@ -260,48 +264,46 @@ and scenarios. A typical discussion point in an interview.</div>'),
 <div class="container-fluid" style="max-width:980px">
 <h3 class="mt-2">Om appen</h3>
 <p>Laget av Tingting Feng (epidemiolog/biostatistiker, NTNU) som demonstrasjon av framskrivningsmetodikk.
-Kode: <a href="https://github.com/fttjuki/framskrivning-prostatakreft-trondelag" target="_blank">github.com/fttjuki/framskrivning-prostatakreft-trondelag</a>.</p>
-<h4>Data og personvern</h4>
+Kode og data: <a href="https://github.com/fttjuki/framskrivning-prostatakreft" target="_blank">github.com/fttjuki/framskrivning-prostatakreft</a>.</p>
+<h4>Data</h4>
 <ul>
-<li><b>Alle data er simulerte</b> (<code>data-raw/simulate_data.R</code>) med nivåer som ligner offentlig publiserte, aggregerte tall for Trøndelag.</li>
-<li><b>Ingen HUNT-data</b> og ingen persondata er brukt eller publisert. Ekte HUNT-data forlater aldri HUNT Cloud.</li>
-<li>Med ekte data byttes de to CSV-filene i <code>data/</code> ut med: insidens fra Kreftregisteret (Statistikkbank / «Cancer in Norway») for Trøndelag,
-og SSB tabell 14288 (framskrevet folkemengde etter region, kjønn og alder; alternativ LLML/MMMM/HHMH).</li>
-<li>Med HUNT: kjøres i HUNT Cloud med <code>hunt-cloud/hunt_cloud_template.R</code>. Kun aggregerte resultater som er godkjent etter HUNTs eksportregler (små celler skjult) tas ut.
-NB: HUNT-deltakere er friskere enn befolkningen og dekker Nord-Trøndelag; derfor bør HUNT-rater kalibreres mot Kreftregisteret før framskrivning for hele Trøndelag.</li>
+<li>Kun <b>offentlige, aggregerte</b> tall. Ingen persondata.</li>
+<li>Dataene lastes ned automatisk med GitHub Actions (<code>data-raw/fetch_public_data.R</code>): tekst fra tabellsidene i rapportene lagres i <code>data-raw/cin_text/</code>,
+og <code>data-raw/parse_cin.R</code> lager <code>data/incidence.csv</code>. Alt kan etterprøves.</li>
+<li>Personår er beregnet som tilfeller / rate × 100 000. Fordi ratene er avrundet til én desimal, er personår for de minste cellene omtrentlige.</li>
+<li>Aldersgruppen 85+ i 2021–25 er summen av 85–89, 90–94 og 95+.</li>
+<li>Rapporten for 2001–05 kunne ikke leses maskinelt, så modellene bruker fire perioder (2006–2025).</li>
 </ul>
-<h4>Referanser</h4>
+<h4>Referanser og datakilder</h4>
 <ul>
+<li>Kreftregisteret / Folkehelseinstituttet. <i>Cancer in Norway</i> 2010, 2015, 2020 og 2025: tabellene «Average annual number of new cases by primary site and five-year age group» og «Age-specific incidence rates per 100 000 person-years by primary site and five-year age group», menn, prostata (C61). fhi.no</li>
+<li>Statistisk sentralbyrå. Tabell 14740: Framskrevet folkemengde 1. januar, etter kjønn, alder, innvandringskategori, alternativ og år. data.ssb.no</li>
 <li>Møller B, Fekjær H, Hakulinen T, et al. Prediction of cancer incidence in the Nordic countries: empirical comparison of different approaches. <i>Stat Med</i> 2003;22:2751–66.</li>
 <li>Møller B, Fekjær H, Hakulinen T, et al. Prediction of cancer incidence in the Nordic countries up to the year 2020. <i>Eur J Cancer Prev</i> 2002;11 Suppl 1:S1–96.</li>
 <li>Bray F, Møller B. Predicting the future burden of cancer. <i>Nat Rev Cancer</i> 2006;6:63–74.</li>
-<li>Kreftregisteret. Cancer in Norway (årlig rapport). kreftregisteret.no</li>
-<li>Statistisk sentralbyrå. Nasjonale befolkningsframskrivinger, tabell 14288. ssb.no/statbank</li>
-<li>NORDCAN – Cancer statistics for the Nordic countries. nordcan.iarc.fr</li>
 </ul>
 </div>',
     en = '
 <div class="container-fluid" style="max-width:980px">
 <h3 class="mt-2">About</h3>
 <p>Made by Tingting Feng (epidemiologist/biostatistician, NTNU) as a demonstration of projection methodology.
-Code: <a href="https://github.com/fttjuki/framskrivning-prostatakreft-trondelag" target="_blank">github.com/fttjuki/framskrivning-prostatakreft-trondelag</a>.</p>
-<h4>Data and privacy</h4>
+Code and data: <a href="https://github.com/fttjuki/framskrivning-prostatakreft" target="_blank">github.com/fttjuki/framskrivning-prostatakreft</a>.</p>
+<h4>Data</h4>
 <ul>
-<li><b>All data are simulated</b> (<code>data-raw/simulate_data.R</code>) with levels resembling published aggregate figures for Trøndelag.</li>
-<li><b>No HUNT data</b> and no individual data are used or published. Real HUNT data never leave HUNT Cloud.</li>
-<li>With real data, replace the two CSV files in <code>data/</code> with: incidence from the Cancer Registry of Norway for Trøndelag,
-and Statistics Norway table 14288 (projected population by region, sex and age; alternatives LLML/MMMM/HHMH).</li>
-<li>With HUNT: run inside HUNT Cloud using <code>hunt-cloud/hunt_cloud_template.R</code>. Only aggregate results cleared under HUNT export rules (small cells suppressed) are exported.
-Note: HUNT participants are healthier than the general population and cover Nord-Trøndelag, so HUNT rates should be calibrated to registry data before projecting for all of Trøndelag.</li>
+<li><b>Public aggregate</b> figures only. No individual data.</li>
+<li>Data are downloaded automatically with GitHub Actions (<code>data-raw/fetch_public_data.R</code>): text of the report table pages is stored in <code>data-raw/cin_text/</code>,
+and <code>data-raw/parse_cin.R</code> builds <code>data/incidence.csv</code>. Everything can be checked.</li>
+<li>Person-years are computed as cases / rate × 100 000. Because rates are rounded to one decimal, person-years in the smallest cells are approximate.</li>
+<li>Age group 85+ in 2021–25 is the sum of 85–89, 90–94 and 95+.</li>
+<li>The 2001–05 report could not be machine-read, so the models use four periods (2006–2025).</li>
 </ul>
-<h4>References</h4>
+<h4>References and data sources</h4>
 <ul>
+<li>Cancer Registry of Norway / Norwegian Institute of Public Health. <i>Cancer in Norway</i> 2010, 2015, 2020 and 2025: tables "Average annual number of new cases by primary site and five-year age group" and "Age-specific incidence rates per 100 000 person-years by primary site and five-year age group", males, prostate (C61). fhi.no</li>
+<li>Statistics Norway. Table 14740: Projected population 1 January by sex, age, immigrant category, alternative and year. data.ssb.no</li>
 <li>Møller B, Fekjær H, Hakulinen T, et al. Prediction of cancer incidence in the Nordic countries: empirical comparison of different approaches. <i>Stat Med</i> 2003;22:2751–66.</li>
 <li>Møller B, Fekjær H, Hakulinen T, et al. Prediction of cancer incidence in the Nordic countries up to the year 2020. <i>Eur J Cancer Prev</i> 2002;11 Suppl 1:S1–96.</li>
 <li>Bray F, Møller B. Predicting the future burden of cancer. <i>Nat Rev Cancer</i> 2006;6:63–74.</li>
-<li>Cancer Registry of Norway. Cancer in Norway (annual report). kreftregisteret.no</li>
-<li>Statistics Norway. National population projections, table 14288. ssb.no/statbank</li>
-<li>NORDCAN – Cancer statistics for the Nordic countries. nordcan.iarc.fr</li>
 </ul>
 </div>')
 )
