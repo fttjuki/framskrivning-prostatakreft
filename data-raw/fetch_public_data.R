@@ -77,8 +77,8 @@ for (i in seq_len(nrow(CIN))) {
     flat <- gsub("\\s+", " ", pages)
     hits <- which(grepl(rx, flat, ignore.case = TRUE))
     log("  %s pages matching title: %s", kind, paste(hits, collapse = ","))
-    keep <- unique(unlist(lapply(hits, function(h) h:min(h + 1, length(pages)))))
-    keep <- keep[grepl("Prostate", pages[keep])]
+    keep <- unique(unlist(lapply(hits, function(h) h:min(h + 3, length(pages)))))
+    keep <- keep[grepl("Prostate", pages[keep]) & !grepl("females", pages[keep], ignore.case = TRUE)]
     for (k in keep) writeLines(pages[k], sprintf("data-raw/cin_text/cin%s_%s_p%03d.txt", s$report_year, kind, k))
     log("  %s pages with a prostate row written: %s", kind, paste(keep, collapse = ","))
   }
