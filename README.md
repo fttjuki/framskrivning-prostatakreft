@@ -61,15 +61,19 @@ shiny::runApp()                                    # fra rotmappa i repoet
 Tester: `Rscript tests/test_projection.R`
 
 ### Publiser på shinyapps.io (gratis konto)
-1. Lag konto på <https://www.shinyapps.io> og gå til *Account → Tokens → Show → Copy to clipboard*.
-2. I R, fra rotmappa i repoet:
+**Automatisk (anbefalt):** legg inn tre «repository secrets» under *Settings → Secrets and variables → Actions*:
+`SHINYAPPS_NAME` (kontonavn), `SHINYAPPS_TOKEN` og `SHINYAPPS_SECRET` (shinyapps.io: *Account → Tokens → Show*).
+Deretter publiserer workflowen *Deploy to shinyapps.io* appen ved hver endring i `app.R`, `R/` eller `data/`
+(eller manuelt via *Actions → Run workflow*).
+
+**Manuelt fra R:**
 ```r
 install.packages("rsconnect")
 rsconnect::setAccountInfo(name = "<kontonavn>", token = "<token>", secret = "<secret>")
 rsconnect::deployApp(appName = "framskrivning-prostatakreft",
                      appFiles = c("app.R", "R", "data"))
 ```
-3. Lenken blir `https://<kontonavn>.shinyapps.io/framskrivning-prostatakreft/` og kan deles med arbeidsgivere.
+Lenken blir `https://<kontonavn>.shinyapps.io/framskrivning-prostatakreft/`.
 
 Token og secret skal **aldri** legges i repoet (`.Renviron` og `rsconnect/` er i `.gitignore`).
 
