@@ -1,0 +1,33 @@
+                                                  Cancer in Norway 2010
+
+
+
+
+ICD-10 codes where specific morphologies are
+excluded or included
+ICD-10    Site                                             Comments
+C00- 96   All sites                                        Includes the following D-diagnoses; D32-D33, D35.2-35.4, D42-D43,
+                                                           D44.3-D44.5, D46 and D47
+C33       Mediastinum, pleura                              Excludes mesotheliomas of pleura
+C44       Skin, non-melanoma                               Excludes basal cell carcinoma
+C56       Ovary                                            Excludes borderline tumours
+C64       Kidney except renal pelvis                       Excludes non-invasive papillary tumours
+C65       Renal pelvis                                     Includes non-invasive papillary tumours
+C66       Ureter                                           Includes non-invasive papillary tumours
+C67       Bladder                                          Includes non-invasive papillary tumours
+C68       Other and unspecified urinary organs             Includes non-invasive papillary tumours
+C70       Meninges                                         Includes benign tumours (ICD10; D32-33, D42-43)
+C71       Brain                                            Includes benign tumours (ICD10; D32-33, D35.2-35.4, D42-43,
+                                                           D44.3-44.5)
+C72       Spinal cord, cranial nerves and other parts of   Includes benign tumours (ICD10; D32-33, D42-43)
+          central nervous system
+C75       Other endocrine glands and related structures    Includes benign tumours (ICD10; D44.3-44.5)
+C92       Myeloid leukaemia                                Includes myelodyplastic syndrome (ICD10; D46)
+C95       Leukaemia of unspecified cell type               Includes polycythemia vera (ICD10; D45) and other, and unspecified
+                                                           tumours in lymphatic or hemapoetic tissue (ICD10; D47)
+
+
+
+
+                                                                                                                                9
+

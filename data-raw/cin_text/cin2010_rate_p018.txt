@@ -1,0 +1,85 @@
+                                                                     Cancer in Norway 2010
+
+
+
+
+Datasources / Coding
+                       Prevalence                                                  At each time t (year) since diagnosis, the relative
+                                                                                   survival from the cancer, R(t), is defined as follows:
+                       Prevalence is the number or proportion of a
+                                                                                                       R(t)=So(t)/Se(t)
+                       population that has the disease at a given point
+                       in time. It is a rather complex measure of cancer           where So(t) is the observed survival of cancer
+                       incidence, mortality, and other factors affecting           patients while the calculation of expected survival
+                       individuals after diagnosis and treatment.                  Se(t) is based on matching the major demographic
+                                                                                   characteristics of the patients to the general
+                       Prevalence is a useful measure of the number of indi-
+                                                                                   population. This requires the Norwegian population
+                       viduals requiring care for chronic conditions such as
+                                                                                   life tables from Statistics Norway by 1-year age group,
+                       hypertension and diabetes. For cancer, on the other
+                                                                                   sex, and 1-year calendar period. The method of
+                       hand, many patients diagnosed in the past may now
+                                                                                   Hakulinen (Hakulinen, 1982) was used for estimating
+                       be considered cured, that is to say they no longer
+                                                                                   expected survival.
+                       have a greater risk of death. However, some residual
+                       disability may be present subsequent to for example         With traditional cohort-based analyses, the most
+                       a specific treatment intervention, thus it is likely that   up-to-date estimates of longer-term survival would
+                       the number of prevalent cancer cases also represents        have pertained to patients diagnosed in the distant
+                       a useful measure.                                           past, with corresponding profiles of prognosis. In
+                                                                                   contrast, period-based analyses consider the survival
+                       Lifetime cancer prevalence can be defined as the
+                                                                                   experience in recent years, and the survival that
+                       number of living individuals having ever been
+                                                                                   would have been observed in a hypothetical cohort of
+                       diagnosed with cancer. Such a measure can easily
+                                                                                   patients who experienced the same interval-specific
+                       be derived from the Registry’s data, given the very
+                                                                                   survival as the patients who were actually at risk during
+                       long-term registration of cases and complete follow
+                                                                                   a specific calendar period. Brenner and Hakulinen
+                       up over many years. We provide additional estimates
+                                                                                   (Brenner & Hakulinen, 2002) have concluded that
+                       that may be useful for quantifying resource requirements;
+                                                                                   period analysis should be used for routine purposes
+                       therefore we have incorporated into this report the
+                                                                                   so as to advance the detection of progress in long-
+                       numbers of persons who were alive on 31 December
+                                                                                   term cancer patient survival. Both clinicians and
+                       2010, and who were previously diagnosed with
+                                                                                   patients are primarily interested in up-to-date
+                       cancer within one year, one to four years, five to nine
+                                                                                   estimates of survival, and its incorporation into
+                       years, and 10 or more years.
+                                                                                   Cancer in Norway aims to reflect the most recent
+                                                                                   developments in cancer care.
+                       Survival
+                                                                                   In this report, we have used a three-year period
+                       The survival time of a cancer patient is defined as the     window (2008-2010) to estimate relative survival up
+                       time that has elapsed between a cancer diagnosis and        to 15 years, thus patients diagnosed in 2007-2010
+                       subsequent death or end of follow-up. The most basic        contribute with (part of) their survival experience
+                       measure of survival is 5-year survival, which represents    the first year of follow up (part of the first year if they
+                       the percentage of patients still alive 5 years after the    were diagnosed in 2007-2010), patients diagnosed
+                       date of diagnosis.                                          in 2006-2009 contribute to the second year of follow
+                                                                                   up, patients diagnosed in 2005-2008 contribute to the
+                                                                                   third year of follow up etc. Thus, the period approach
+                        Relative Survival
+                                                                                   consists of the pieces of survival experience in
+                                                                                   2008-2010 for all patients who have been diagnosed
+                       Not all deaths among cancer patients are due to the         15 years ago or less. The same approach is used
+                       primary cancer under study. Deaths resulting from           to analyse time trends, using a three-year moving
+                       other causes will lower the survival and possibly           period window from 1965 to 2010. To increase stability
+                       invalidate comparisons between populations.                 in the estimates, stage-specific survival is presented
+                       Relative survival is calculated to circumvent this          using a five-year period window.
+                       problem by providing an estimate of net survival,
+                       and is defined as the observed survival proportion in       A more thorough review of, and rationale for, the
+                       a patient group divided by the expected survival of         utilisation of these survival methods was provided in
+                       a comparable group in the general population with           the Special Issue of Cancer in Norway 2007.
+                       respect to age, sex and calendar year of investigation.
+
+
+
+
+                 18
+

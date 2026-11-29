@@ -1,0 +1,76 @@
+                                                       Cancer in Norway 2025
+
+
+the rates are not comparable with national rates from                      Age-standardised incidence rates (World standard) are
+other countries. Table 4.1 shows the ASR in 2025 with                      available at:
+the two different standards.
+                                                                           https://sb.kreftregisteret.no/
+
+Figure 3.1: Comparison of population weights
+
+
+
+                                                                                  1RUZHJLDQVWDQGDUG 
+
+
+
+
+                                                                                                                                       Statistical methods
+                                                                             :RUOGVWDQGDUG 
+                                                 
+                                                            
+                                                              
+                                                                 
+                                                                    
+                                                                       
+                                                                       
+                                                                          
+                                                                             
+                                                                             
+                                                                             
+                                                                             
+                                                                                     
+                                                                                     
+                                                                                        
+                                                                                        
+                                                                                             
+                                                                                                     
+
+
+                                                                                                 
+
+
+
+Cumulative risk                                                            imation to the cumulative risk, it has a greater intuit-
+                                                                           ive appeal, and is more directly interpretable as a meas-
+The cumulative risk is the probability that an individual
+                                                                           urement of lifetime risk, assuming no other causes of
+will develop the cancer under study during a certain
+                                                                           death are in operation. The precise mathematical rela-
+age span, in the absence of other competing causes of
+                                                                           tionship between the two is:
+death[18] . The age span over which the risk is accumu-
+lated must be specified, and in this report, the range 0–79
+years is used and provides an approximation of the risk                            Cumulative risk = 1 − e−Cumulative rate
+of developing cancer. If before the age of 80 the cumu-
+lative risk is less than 10%, as is the case for most cancer
+                                                                           Completeness
+forms, it is reasonably approximated by the cumulative
+rate. This is the summation of the age-specific rates over                 Completeness was estimated by the use of the capture-
+each year of age from birth to a defined upper age limit.                  recapture method described by Parkin and Bray[19] .
+As age-specific incidence rates are computed according
+to five-year age groups, the cumulative rate is five times                 This method has been used to estimate the size of a pop-
+the sum of the age-specific rates calculated over the five-                ulation and is widely used in field biology to estimate
+year age groups, assuming the age-specific rates are the                   the size of a closed animal population. In that purpose,
+same for all ages within the five-year age stratum:                        and briefly explained, animals are captured, marked, and
+                                                                           released, followed by a new catch (recapture). The num-
+                                       X                                   ber of captured animals in the first catch, the number
+               Cumulative rate = 5             ri                          of recaptured and new animals in the second catch are
+                                         i                                 used to estimate the number of uncaught animals.
+The cumulative rate has several advantages compared to                     When this method is used to estimate completeness in
+age-standardised rates. First, as a form of direct stand-                  a cancer registry context, we assume that cases are re-
+ardisation, the problem of choosing an arbitrary refer-                    gistered by two different data sources. Cases registered
+ence population is eliminated. Second, as an approx-                       on pathology reports and/or death certificates (source
+
+                                                                                                                                17
+

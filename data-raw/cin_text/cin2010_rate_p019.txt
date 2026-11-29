@@ -1,0 +1,50 @@
+                                             Cancer in Norway 2010
+
+
+
+
+                                                                                                                      Datasources / Coding
+ Conditional relative survival                             the central nervous system. Practical aspects and
+                                                           techniques for addressing the data quality at a cancer
+                                                           registry, including the documentation of comparability,
+The majority of cancer survivors wish to obtain            validity and timeliness has recently been reviewed
+information on their current prognosis, once they          (Bray & Parkin, 2009). Methods for the evaluation
+have survived a certain period of time after diagnosis.    of registry completeness have also been assessed
+Conditional survival is a key indicator in this respect,   recently (Parkin & Bray, 2009).
+estimating survival proportions given that patients
+have already survived a certain duration of time           Two indicators of accuracy are included in Table 2,
+(Hankey & Steinhorn, 1982;Janssen-Heijnen & al,            namely the percentage histologically verified (HV%),
+2007). The point at which conditional 5-year relative      and the percentage of death certificate only
+survival reaches 100% is the point where there is          registrations (%DCO). See Larsen & al, 2009 for
+no excess mortality among the cancer patients, and         further details. The Registry has implemented the
+prognosis is equivalent to that experienced in the         rules for registration and reporting of multiple
+general population. As with the 15-year relative           neoplasms as defined jointly by the International
+survival analyses, a three-year period window (2008-       Association of Cancer Registries (IACR) and the
+2010) is used in this report, and we present estimates     International Agency for Research on Cancer (IARC)
+of sex-specific 5-year relative survival conditional on    (International Association of Cancer Registries, 2004).
+being alive 1 to 10 years after diagnosis. Estimates
+were not plotted when there were too few cancer
+survivors (n<20).
+                                                            Completeness and timeliness of incidence
+Data quality, completeness                                 Table 3 shows the number of cancer cases diagnosed
+and timeliness                                             in 2009 as enumerated on 10th June 2011 (for
+                                                           CiN 2009), and 11th September 2012 (the time of
+ Data quality                                              extraction for this report). The number of cancer
+                                                           cases diagnosed in 2009 reported and appearing
+Cancer in Norway 2006 included as a Special Issue an       in this issue (CiN 2010) are 524 (1.9%) more than
+overview and comprehensive assessment of the data          those registered 15 months ago (in CiN 2009), with
+quality at the Cancer Registry of Norway. The report       the differences varying by site. The largest apparent
+is available at www.kreftregisteret.no. Subsequently       differences of 12.8% and -12.5% were for malignant
+there have been several reports on data quality            immunoproliferative diseases (C88) and other uterus
+and completeness. Larsen & al. (Larsen & al, 2009)         (C55), respectively. The main reason for this is that
+reported that the coding and classification systems,       these cancers are rare, and even small changes in
+in general, follow international standards. Estimated      number, would have great impact on the percent-
+overall completeness was 98.8% for the registration        age of change. Common cancers such as lung, and
+period 2001-2005, a lower completeness was observed        breast cancers, however, appear to have been almost
+for haematological malignancies and cancers of             complete when CiN 2009 was published.
+
+
+
+
+                                                                                                                     19
+

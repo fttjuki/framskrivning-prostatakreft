@@ -1,0 +1,40 @@
+                                              Cancer in Norway 2010
+
+
+
+
+                                                                                                                     Datasources / Coding
+ Cumulative Risk                                           The cumulative rate has several advantages over
+                                                           age-standardised rates. Firstly, as a form of direct
+                                                           standardization, the problem of choosing an arbitrary
+The cumulative risk is the probability that an             reference population is eliminated. Secondly, as an
+individual will develop the cancer under study             approximation to the cumulative risk, it has a greater
+during a certain age span, in the absence of other         intuitive appeal, and is more directly interpretable
+competing causes of death (Day, 1992). The age span        as a measurement of lifetime risk, assuming no
+over which the risk is accumulated must be specified,      other causes of death are in operation. The precise
+and in this report, the range 0–74 years is used and       mathematical relationship between the two is:
+provides an approximation of the risk of developing
+cancer. If before the age of 75 the cumulative risk is
+                                                               cumulative risk = 1 – exp (– cumulative rate)
+less than 10%, as is the case for most cancer forms, it
+is reasonably approximated by the cumulative rate.
+
+The cumulative rate is the summation of the age-
+specific rates over each year of age from birth to a
+defined upper age limit. As age-specific incidence
+rates are computed according to five-year age groups,
+the cumulative rate is five times the sum of the age-
+specific rates calculated over the five-year age groups,
+assuming the age-specific rates are the same for all
+ages within the five-year age stratum:
+
+
+
+
+Figure 3. Comparison of population weights
+
+
+
+
+                                                                                                                    17
+

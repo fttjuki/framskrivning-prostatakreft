@@ -1,0 +1,65 @@
+                                                                    Cancer in Norway 2015
+
+            Table 12b Average annual number of new cases by primary site and five-year age group, 2011-2015
+
+
+            ICD10              Site                                                    0-4        5-9         10-14   15-19   20-24   25-29
+            C00-96             All sites                                               29         15            22      46      71     129
+            C00-14             Mouth, pharynx                                           0           0            1       0       1       2
+             C00                Lip                                                     0           0            0       0       0       0
+             C01-02             Tongue                                                  0           0            0       0       0       1
+             C03-06             Mouth, other                                            0           0            0       0       0       0
+             C07-08             Salivary glands                                         0           0            1       0       0       1
+             C09-14             Pharynx                                                 0           0            0       0       0       0
+            C15-26             Digestive organs                                         1           0            1       4       6       9
+
+
+Incidence
+             C15                Oesophagus                                              0           0            0       0       0       0
+             C16                Stomach                                                 0           0            0       0       0       0
+             C17                Small intestine                                         0           0            0       0       0       0
+             C18                Colon                                                   0           0            1       3       4       6
+             C19-20             Rectum, rectosigmoid                                    0           0            0       0       0       1
+             C21                Anus                                                    0           0            0       0       0       0
+             C22                Liver                                                   1           0            0       0       0       0
+             C23-24             Gallbladder, bile ducts                                 0           0            0       0       0       0
+             C25                Pancreas                                                0           0            0       0       0       0
+             C26                Other digestive organs                                  0           0            0       0       0       0
+            C30-34, C38        Respiratory organs                                       0           0            0       0       1       1
+             C30-31             Nose, sinuses                                           0           0            0       0       0       0
+             C32                Larynx, epiglottis                                      0           0            0       0       0       0
+             C33-34             Lung, trachea                                           0           0            0       0       1       1
+             C38                Heart, mediastinum and pleura                           0           0            0       0       0       0
+            C40-41             Bone                                                     1           1            1       1       2       2
+            C43                Melanoma of the skin                                     0           0            1       3      10      19
+            C44                Skin, non-melanoma                                       0           1            0       1       1       2
+            C45                Mesothelioma                                             0           0            0       0       0       0
+            C47                Autonomic nervous system                                 1           0            0       0       0       0
+            C48-49             Soft tissues                                             1           0            1       1       2       2
+            C50                Breast                                                   0           0            0       0       3      18
+            C51-58             Female genital organs                                    0           0            1       3       7      30
+             C53                Cervix uteri                                            0           0            0       0       4      24
+             C54                Corpus uteri                                            0           0            0       0       0       1
+             C55                Uterus, other                                           0           0            0       0       0       0
+             C56, C57.0-4       Ovary etc.                                              0           0            0       2       2       3
+             C51-52, C57.7-9    Other female genital                                    0           0            0       0       0       0
+             C58                Placenta                                                0           0            0       0       0       1
+            C64-68             Urinary organs                                           4           0            0       0       2       2
+             C64                Kidney excl. renal pelvis                               4           0            0       0       1       1
+                                Urinary tract (renal pelvis, ureters, urinary blad-
+             C65-68                                                                     0           0            0       0       1       1
+                                der, and urethra)
+            C69                Eye                                                      1           0            0       0       0       0
+            C70-72, D32-33     Central nervous system                                   6           6            5       7      10      12
+            C73                Thyroid gland                                            0           0            1       3       7      10
+            C37, C74-75        Other endocrine glands                                   1           0            1       4       7       7
+            C39, C76, C80      Other or unspecified                                     0           0            0       0       0       0
+            C81-96             Lymphoid and haematopoietic tissue                      12           5           10      17      13      14
+             C81                Hodgkin lymphoma                                        0           0            2       8       7       6
+             C82-86, C96        Non-Hodgkin lymphoma                                    1           1            2       2       2       3
+             C88                Malignant immunoproliferative diseases                  0           0            0       0       0       0
+             C90                Multiple myeloma                                        0           0            0       0       0       0
+             C91-95, D45-47     Leukaemia                                              10           4            6       6       4       5
+
+      40
+

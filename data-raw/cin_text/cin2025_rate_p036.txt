@@ -1,0 +1,70 @@
+                                                                       Cancer in Norway 2025
+
+
+                      A) is the first ‘catch’, and cases registered on clinical no-   1965–2025 were obtained from the National Population
+                      tifications (source B) is the second ‘catch’. A detailed        Registry and Statistics Norway through to 31 Decem-
+                      description of the method can be found in CiN Tech-             ber 2025.
+                      nical Supplement[15] .
+                                                                                      The most common cancers were selected for analysis,
+                                                                                      grouped according to their respective ICD-10 categor-
+                      3.2 Prevalence                                                  ies (In addition, we have included a combined analysis
+                                                                                      for colorectal cancer and an analysis for pancreatic can-
+                      Prevalence is the number or proportion of a popula-             cer excluding NEN). About 3% of cases were excluded
+
+
+
+
+Statistical methods
+                      tion that has the disease at a given point in time. It          as they were either registered on death certificate only
+                      is a complex measure of cancer incidence, mortality,            (DCO), emigrated before diagnosis or had zero survival
+                      and other factors affecting individuals after diagnosis         time. It has been shown that exclusion of patients with a
+                      and treatment.                                                  prior cancer diagnosis, which often is associated with a
+                                                                                      poorer prognosis, may artificially elevate estimates of sur-
+                      Prevalence is a useful measure of the number of persons         vival[20] . For each site-specific analysis only the first dia-
+                      requiring care for chronic illnesses such as hyperten-          gnosis for that site was included, but previous diagnoses
+                      sion and diabetes. For cancer, on the other hand, many          for other sites were included. However, to provide an es-
+                      patients diagnosed in the past may now be considered            timate of “all sites” survival, analysis was restricted to first
+                      cured, that is to say they no longer have a greater risk of     primary cancers. While the inclusion of multiple primar-
+                      death compared to cancer free individuals in the general        ies has been recommended for comparative purposes,
+                      population. However, there may be special needs and             the corresponding reduction in the survival estimates
+                      disabilities subsequent to cancer disease and treatment,        for “all sites” has been shown to be negligible. In Norway,
+                      thus it is likely that the number of prevalent cancer cases     the effect of their inclusion has been shown to reduce
+                      also represents a useful measure.                               five-year survival by less than one percentage point[21] .
+                      Cancer prevalence can be defined as the number of per-          Survival results should be interpreted with caution. Sur-
+                      sons alive having ever been diagnosed with cancer. Such         vival of prostate cancer and breast cancer has been af-
+                      a measure can easily be derived from the CRN data,              fected by PSA testing and mammographic screening,
+                      given the registration of cases and complete follow-up          respectively leading to earlier diagnosis influencing the
+                      over many decades. We provide additional estimates that         survival.
+                      may be useful for quantifying care burden. Therefore,
+                      this report shows the numbers of persons alive on 31
+                      December 2025 who were previously diagnosed with                Relative survival (net survival)
+                      cancer during the last year, one to four years, five to nine    Not all deaths among cancer patients are due to the can-
+                      years and 10 or more years ago.                                 cer under study. Deaths resulting from other causes will
+                      We also show the number of patients who have been               lower the survival and may possibly invalidate comparis-
+                      diagnosed with metastatic disease or local recurrence           ons between populations. Relative survival is calculated
+                      with metastasis and who were alive at various specific          to circumvent this problem by providing an estimate of
+                      time points. This is another estimate of how the cancer         net survival, the survival in a hypothetical world where
+                      burden has increased over time.                                 the cancer is the only possible cause of death.
+                                                                                      Relative survival is calculated as the observed all-cause
+                                                                                      survival proportion in a patient group divided by the ex-
+                      3.3 Survival                                                    pected survival of a comparable group in the general pop-
+                                                                                      ulation with respect to age, sex and calendar year of in-
+                      The survival time of a cancer patient is defined as the
+                                                                                      vestigation. At each time, t(year), since diagnosis, the rel-
+                      time that elapses between a cancer diagnosis and sub-
+                                                                                      ative survival from the cancer, R(t), is defined as follows:
+                      sequent death, emigration or end of follow-up. A com-
+                      mon measure of survival is five-year all-cause survival,
+                      also known as overall survival, which represents the                                            SO (t)
+                                                                                                             R(t) =
+                      percentage of patients still alive five years after their                                       SE (t)
+                      date of diagnosis.
+                                                                                      where SO (t) is the observed all-cause survival of cancer
+                                                                                      patients, and SE (t) is the expected survival in the gen-
+                      Follow-up data
+                                                                                      eral population. SE (t) is based on national population
+                      To estimate long-term survival patterns and trends, vi-         life tables from Statistics Norway by sex, one-year age
+                      tal statistics of patients diagnosed with cancer during         group and calendar year. The average age-standardised
+
+                      18
+
