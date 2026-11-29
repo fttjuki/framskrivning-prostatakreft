@@ -1,0 +1,62 @@
+                                                                       Cancer in Norway 2010
+
+             Table 10a. Age-specific incidence rates per 100 000 person-years by primary site* and five-year age group - 2006-2010
+
+
+             ICD10               Site                                                         0-4         5-9         10-14   15-19   20-24   25-29
+             C00-96              All sites                                                   25.4        11.1         17.3    26.1    44.6    65.0
+             C00-14              Mouth, pharynx                                               0.0         0.0          0.1     0.4     0.5     0.7
+               C00                Lip                                                         0.0         0.0           0.0    0.0      0.0    0.0
+               C01-02             Tongue                                                      0.0         0.0           0.0    0.0      0.1    0.3
+               C03-06             Mouth, other                                                0.0         0.0           0.0    0.0      0.0    0.0
+               C07-08             Salivary glands                                             0.0         0.0           0.1    0.1      0.1    0.4
+               C09-14             Pharynx                                                     0.0         0.0           0.0    0.2      0.3    0.0
+             C15-26              Digestive organs                                             0.8         0.1          0.5     0.9     0.8     2.9
+               C15                Oesophagus                                                  0.0         0.0           0.0    0.0      0.0    0.0
+
+
+Incidence
+               C16                Stomach                                                     0.0         0.0           0.0    0.2      0.1    0.0
+               C17                Small intestine                                             0.0         0.0           0.0    0.0      0.0    0.5
+               C18                Colon                                                       0.0         0.0           0.4    0.4      0.5    1.2
+               C19-21             Rectum, rectosigmoid, anus                                  0.0         0.0           0.0    0.0      0.1    0.7
+               C22                Liver                                                       0.8         0.1           0.0    0.1      0.0    0.4
+               C23-24             Gallbladder, bile ducts                                     0.0         0.0           0.0    0.0      0.0    0.0
+               C25                Pancreas                                                    0.0         0.0           0.0    0.1      0.0    0.1
+               C26                Other digestive organs                                      0.0         0.0           0.1    0.0      0.0    0.0
+             C30-34, C38         Respiratory organs                                           0.0         0.1          0.1     0.5     0.3     0.6
+               C30-31             Nose, sinuses                                               0.0         0.1           0.0    0.2      0.1    0.0
+               C32                Larynx, epiglottis                                          0.0         0.0           0.0    0.0      0.0    0.0
+               C33-34             Lung, trachea                                               0.0         0.0           0.0    0.2      0.1    0.6
+               C38                Mediastinum, pleura (non-mesothelioma)                      0.0         0.0           0.1    0.0      0.0    0.0
+             C40-41              Bone                                                         0.0         0.8          1.4     1.8     1.7     0.9
+             C43                 Melanoma of the skin                                         0.0         0.0          0.2     0.5     1.3     3.6
+             C44                 Skin, non-melanoma                                           0.4         0.0          0.2     0.2     0.4     0.5
+             C45                 Mesothelioma                                                 0.0         0.0          0.0     0.0     0.0     0.0
+             C46                 Kaposi’s sarcoma                                             0.0         0.0          0.0     0.0     0.0     0.3
+             C47                 Autonomic nervous system                                     1.6         0.1          0.1     0.1     0.4     0.1
+             C48-49              Soft tissues                                                 0.9         0.0          0.2     0.5     0.3     0.9
+             C50                 Breast                                                       0.0         0.0          0.0     0.0     0.0     0.0
+             C60-63              Male genital organs                                          0.4         0.3          1.4     4.5    20.9    34.3
+               C61                Prostate                                                    0.0         0.0           0.0    0.1      0.0    0.0
+               C62                Testis                                                      0.4         0.3           1.4    4.4    20.9    34.3
+               C60, C63           Other male genital                                          0.0         0.0           0.0    0.0      0.0    0.0
+             C64-68              Urinary organs                                               1.8         0.5          0.2     0.4     1.2     1.3
+               C64                Kidney excl. renal pelvis                                   1.6         0.5           0.2    0.2      0.7    0.5
+               C65                Renal pelvis                                                0.0         0.0           0.0    0.0      0.0    0.0
+               C66-68             Bladder, ureter, urethra                                    0.3         0.0           0.0    0.1      0.5    0.8
+             C69                 Eye                                                          1.2         0.0          0.0     0.0     0.1     0.0
+             C70-72              Central nervous system                                       6.2         3.9          4.9     5.9     6.1     6.9
+             C73                 Thyroid gland                                                0.0         0.0          0.0     0.0     0.7     0.9
+             C37, C74-75         Other endocrine glands                                       2.0         0.7          1.4     1.7     2.3     2.3
+             C39, C76, C80       Other or unspecified                                         0.0         0.0          0.0     0.0     0.0     0.0
+             C81-96              Lymphoid and haematopoietic tissue                          10.2         4.6          6.4     8.7     7.7     8.6
+               C81                Hodgkin lymphoma                                            0.1         0.7           2.0    2.4      4.4    3.8
+               C82-85, C96        Non-Hodgkin lymphoma                                        1.7         0.5           1.4    2.6      1.0    1.7
+               C88                Malignant immunoproliferative diseases                      0.0         0.0           0.0    0.0      0.0    0.0
+               C90                Multiple myeloma                                            0.0         0.0           0.0    0.0      0.0    0.3
+               C91-95             Leukaemia                                                   8.4         3.4           3.1    3.7      2.2    2.9
+
+
+      40    * A list of ICD-10 codes where morphologies are excluded or included is given on page 9 in this report.
+
