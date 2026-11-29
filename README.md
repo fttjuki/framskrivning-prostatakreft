@@ -2,6 +2,8 @@
 
 *Projecting prostate cancer incidence and health-service burden in Norway – an interactive R Shiny app built on public data.*
 
+**▶ Live app:** <https://o2bchc-fttjuki.shinyapps.io/framskrivning-prostatakreft/>
+
 > **Kun offentlige, aggregerte data.** Kreftregisteret (*Cancer in Norway*) og SSB. Ingen persondata.
 > **Public aggregate data only.** Cancer Registry of Norway (*Cancer in Norway*) and Statistics Norway. No individual-level data.
 
