@@ -59,7 +59,9 @@ parse_age_table <- function(pages, title_regex) {
   NULL
 }
 
-inc_rows <- list()
+# Dump the text of the age-table pages so that parsing is transparent and
+# reproducible (data-raw/cin_text/). Tables often span several pages.
+dir.create("data-raw/cin_text", showWarnings = FALSE)
 for (i in seq_len(nrow(CIN))) {
   s <- CIN[i, ]
   dest <- file.path("data-raw/cache", paste0("cin", s$report_year, ".pdf"))
@@ -68,58 +70,54 @@ for (i in seq_len(nrow(CIN))) {
   for (u in urls) if (download_pdf(u, dest)) { got <- TRUE; log("OK   %s <- %s", s$period, u); break }
   if (!got) { log("FAIL %s: could not download any of %s", s$period, s$urls); next }
   pages <- pdf_text(dest)
-  cnt <- parse_age_table(pages, "average annual number of new cases.*(five-year|5-year) age group")
-  rte <- parse_age_table(pages, "age-specific incidence rates.*(five-year|5-year) age group")
   log("---- %s (report %s, %d pages)", s$period, s$report_year, length(pages))
-  for (nm in c("cnt", "rte")) {
-    x <- get(nm)
-    if (is.null(x)) { log("  %s: NOT FOUND", nm); next }
-    log("  %s page %d\n  header: %s\n  line:   %s\n  values (%d): %s", nm, x$page, x$header, x$line,
-        length(x$values), paste(x$values, collapse = " "))
+  for (kind in c("count", "rate")) {
+    rx <- if (kind == "count") "average annual number of new cases.{0,80}(five-year|5-year|five year) age group"
+          else "age-specific incidence rates.{0,80}(five-year|5-year|five year) age group"
+    flat <- gsub("\\s+", " ", pages)
+    hits <- which(grepl(rx, flat, ignore.case = TRUE))
+    log("  %s pages matching title: %s", kind, paste(hits, collapse = ","))
+    keep <- unique(unlist(lapply(hits, function(h) h:min(h + 1, length(pages)))))
+    keep <- keep[grepl("Prostate", pages[keep])]
+    for (k in keep) writeLines(pages[k], sprintf("data-raw/cin_text/cin%s_%s_p%03d.txt", s$report_year, kind, k))
+    log("  %s pages with a prostate row written: %s", kind, paste(keep, collapse = ","))
   }
-  if (is.null(cnt) || is.null(rte)) next
-  inc_rows[[s$period]] <- list(period = as.integer(substr(s$period, 1, 4)), cnt = cnt$values, rte = rte$values)
-}
-
-#' Collapse to 40-44, ..., 85+ using the column layout of each report.
-#' Layout: [total?] 0-4 ... 85+ (18 groups) or ... 85-89 90-94 95+ (20 groups).
-to_age_groups <- function(cnt, rte) {
-  n <- length(cnt)
-  ng <- if (n %in% c(20, 21)) 20 else 18
-  cnt <- tail(cnt, ng); rte <- tail(rte, ng)
-  py <- ifelse(rte > 0, cnt / rte * 1e5, NA)
-  idx40 <- 9                                       # 40-44 is the 9th group
-  out_c <- cnt[idx40:17]; out_py <- py[idx40:17]    # 40-44 ... 80-84
-  out_c <- c(out_c, sum(cnt[18:ng])); out_py <- c(out_py, sum(py[18:ng], na.rm = TRUE))
-  data.frame(age_group = c("40-44", "45-49", "50-54", "55-59", "60-64", "65-69",
-                           "70-74", "75-79", "80-84", "85+"),
-             cases = out_c, person_years = out_py)
-}
-
-if (length(inc_rows)) {
-  inc <- do.call(rbind, lapply(inc_rows, function(r) {
-    d <- to_age_groups(r$cnt, r$rte)
-    d$period <- r$period
-    d
-  }))
-  # file format used by the app: one row per period, totals over 5 years,
-  # stored with year = first year of period
-  out <- data.frame(year = inc$period, age_group = inc$age_group,
-                    cases = round(inc$cases * 5), person_years = round(inc$person_years * 5))
-  write.csv(out, "data/incidence.csv", row.names = FALSE)
-  log("Wrote data/incidence.csv (%d rows)", nrow(out))
 }
 
 # ---- 2. SSB population projections ------------------------------------------
-ssb_meta <- function(tab) {
-  r <- GET(paste0("https://data.ssb.no/api/v0/no/table/", tab), timeout(60))
-  if (status_code(r) != 200) return(NULL)
-  fromJSON(content(r, "text", encoding = "UTF-8"), simplifyVector = FALSE)
-}
-for (tab in c("14288", "14282", "14740", "13599")) {
-  m <- ssb_meta(tab)
-  if (is.null(m)) { log("SSB %s: no metadata", tab); next }
-  log("SSB %s: %s", tab, m$title)
-  for (v in m$variables) log("   %s (%s): %d values, e.g. %s", v$code, v$text, length(v$values),
-                             paste(head(paste0(v$values, "=", v$valueTexts), 6), collapse = "; "))
-}
+# Table 14740: Framskrevet folkemengde 1. januar, etter kjønn, alder,
+# innvandringskategori, alternativ og år (national projections, latest round).
+ssb_query <- list(
+  query = list(
+    list(code = "Kjonn", selection = list(filter = "item", values = list("1"))),
+    list(code = "Alder", selection = list(filter = "all", values = list("*"))),
+    list(code = "InnvandrLandbakgr", selection = list(filter = "item", values = list("00"))),
+    list(code = "Framskriv", selection = list(filter = "item", values = list("LLL", "MMM", "HHH"))),
+    list(code = "ContentsCode", selection = list(filter = "item", values = list("Folkemengde"))),
+    list(code = "Tid", selection = list(filter = "item", values = as.list(as.character(2026:2070))))
+  ),
+  response = list(format = "json-stat2")
+)
+r <- POST("https://data.ssb.no/api/v0/no/table/14740", body = toJSON(ssb_query, auto_unbox = TRUE),
+          content_type_json(), timeout(120))
+log("SSB 14740 status %d", status_code(r))
+js <- fromJSON(content(r, "text", encoding = "UTF-8"), simplifyVector = FALSE)
+ids <- unlist(js$id); size <- unlist(js$size)
+cats <- lapply(ids, function(d) names(js$dimension[[d]]$category$index)[order(unlist(js$dimension[[d]]$category$index))])
+names(cats) <- ids
+grid <- expand.grid(rev(cats), stringsAsFactors = FALSE)   # json-stat: last dimension varies fastest
+grid <- grid[, rev(names(grid))]
+grid$value <- vapply(js$value, function(v) if (is.null(v)) NA_real_ else as.numeric(v), numeric(1))
+grid$age <- as.numeric(gsub("[^0-9]", "", grid$Alder))
+age_breaks <- c(seq(0, 85, 5), Inf)
+age_labels <- c(paste0(seq(0, 80, 5), "-", seq(4, 84, 5)), "85+")
+grid$age_group <- as.character(cut(grid$age, age_breaks, labels = age_labels, right = FALSE))
+alt_map <- c(LLL = "L", MMM = "M", HHH = "H")
+pop <- aggregate(value ~ Tid + age_group + Framskriv, data = grid, FUN = sum)
+pop <- data.frame(year = as.integer(pop$Tid), age_group = pop$age_group,
+                  population = round(pop$value), alternative = alt_map[pop$Framskriv])
+pop <- pop[order(pop$alternative, pop$year, match(pop$age_group, age_labels)), ]
+write.csv(pop, "data/population.csv", row.names = FALSE)
+log("Wrote data/population.csv (%d rows). Men total 2026 (M): %s; 2070 (M): %s", nrow(pop),
+    sum(pop$population[pop$year == 2026 & pop$alternative == "M"]),
+    sum(pop$population[pop$year == 2070 & pop$alternative == "M"]))
