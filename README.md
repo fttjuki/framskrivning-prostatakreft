@@ -61,10 +61,13 @@ shiny::runApp()                                    # fra rotmappa i repoet
 Tester: `Rscript tests/test_projection.R`
 
 ### Publiser på shinyapps.io (gratis konto)
-**Automatisk (anbefalt):** legg inn tre «repository secrets» under *Settings → Secrets and variables → Actions*:
-`SHINYAPPS_NAME` (kontonavn), `SHINYAPPS_TOKEN` og `SHINYAPPS_SECRET` (shinyapps.io: *Account → Tokens → Show*).
-Deretter publiserer workflowen *Deploy to shinyapps.io* appen ved hver endring i `app.R`, `R/` eller `data/`
-(eller manuelt via *Actions → Run workflow*).
+**Automatisk (anbefalt):**
+1. shinyapps.io → *Account → Tokens* → **Show** → **Show secret** → **Copy to clipboard**
+   (kopierer hele linja `rsconnect::setAccountInfo(name=..., token=..., secret=...)`).
+2. GitHub → *Settings → Secrets and variables → Actions → New repository secret*:
+   Name = `SHINYAPPS_SETUP`, Secret = lim inn hele linja → *Add secret*.
+3. Workflowen *Deploy to shinyapps.io* publiserer appen ved hver endring i `app.R`, `R/` eller `data/`
+   (eller manuelt via *Actions → Run workflow*).
 
 **Manuelt fra R:**
 ```r

@@ -1,10 +1,10 @@
 name: Deploy to shinyapps.io
 
 # Publishes the app to https://<account>.shinyapps.io/framskrivning-prostatakreft/
-# Needs three repository secrets (Settings -> Secrets and variables -> Actions):
-#   SHINYAPPS_NAME    shinyapps.io account name
-#   SHINYAPPS_TOKEN   token  (shinyapps.io: Account -> Tokens -> Show)
-#   SHINYAPPS_SECRET  secret (same place)
+# Easiest: ONE repository secret SHINYAPPS_SETUP containing the whole line that
+# shinyapps.io shows under Account -> Tokens -> Show -> Show secret -> Copy to clipboard:
+#   rsconnect::setAccountInfo(name='...', token='...', secret='...')
+# Alternative: three secrets SHINYAPPS_NAME, SHINYAPPS_TOKEN, SHINYAPPS_SECRET.
 
 on:
   workflow_dispatch:
@@ -26,18 +26,32 @@ jobs:
         run: Rscript tests/test_projection.R
       - name: Deploy
         env:
+          SHINYAPPS_SETUP: ${{ secrets.SHINYAPPS_SETUP }}
           SHINYAPPS_NAME: ${{ secrets.SHINYAPPS_NAME }}
           SHINYAPPS_TOKEN: ${{ secrets.SHINYAPPS_TOKEN }}
           SHINYAPPS_SECRET: ${{ secrets.SHINYAPPS_SECRET }}
         run: |
-          if [ -z "$SHINYAPPS_TOKEN" ]; then echo "Secrets SHINYAPPS_NAME/TOKEN/SECRET are not set"; exit 1; fi
           Rscript -e '
-            rsconnect::setAccountInfo(name = Sys.getenv("SHINYAPPS_NAME"),
-                                      token = Sys.getenv("SHINYAPPS_TOKEN"),
-                                      secret = Sys.getenv("SHINYAPPS_SECRET"))
+            setup <- Sys.getenv("SHINYAPPS_SETUP")
+            pick <- function(key) {
+              m <- regmatches(setup, regexec(paste0(key, "\\s*=\\s*[\"\x27]([^\"\x27]+)[\"\x27]"), setup))[[1]]
+              if (length(m) == 2) trimws(m[2]) else ""
+            }
+            if (nzchar(setup)) {
+              if (grepl("<SECRET>", setup, fixed = TRUE))
+                stop("SHINYAPPS_SETUP contains <SECRET>: click Show secret before Copy to clipboard")
+              acc <- list(name = pick("name"), token = pick("token"), secret = pick("secret"))
+              cat("Using SHINYAPPS_SETUP\n")
+            } else {
+              acc <- list(name = trimws(Sys.getenv("SHINYAPPS_NAME")), token = trimws(Sys.getenv("SHINYAPPS_TOKEN")),
+                          secret = trimws(Sys.getenv("SHINYAPPS_SECRET")))
+              cat("Using SHINYAPPS_NAME / TOKEN / SECRET\n")
+            }
+            if (!all(nzchar(unlist(acc)))) stop("Missing shinyapps.io account name, token or secret")
+            rsconnect::setAccountInfo(name = acc$name, token = acc$token, secret = acc$secret)
             rsconnect::deployApp(appName = "framskrivning-prostatakreft",
                                  appFiles = c("app.R", list.files("R", full.names = TRUE),
                                               list.files("data", full.names = TRUE)),
                                  forceUpdate = TRUE, launch.browser = FALSE)
-            cat("\nAPP URL: https://", Sys.getenv("SHINYAPPS_NAME"), ".shinyapps.io/framskrivning-prostatakreft/\n", sep = "")
+            cat("\nAPP URL: https://", acc$name, ".shinyapps.io/framskrivning-prostatakreft/\n", sep = "")
           '
