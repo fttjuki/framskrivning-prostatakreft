@@ -1,0 +1,34 @@
+name: Fetch public data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y libpoppler-cpp-dev
+      - name: R packages
+        run: Rscript -e 'install.packages(c("pdftools","httr","jsonlite"))'
+      - name: Fetch data
+        run: Rscript data-raw/fetch_public_data.R
+      - name: Upload log artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: data
+          path: data/
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Update public data (automated fetch)"
+          git push

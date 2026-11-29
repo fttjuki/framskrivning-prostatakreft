@@ -1,0 +1,15 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+rsconnect/
+
+# Never commit HUNT or other restricted data / results
+data/hunt*
+output/hunt*
+*.sav
+*.dta
+*.sas7bdat
+*.rds
+data-raw/cache/
