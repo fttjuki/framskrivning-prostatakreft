@@ -1,0 +1,70 @@
+                                                                                 Cancer in Norway 2010
+
+
+
+
+Datasources / Coding
+                         Table 2. Percentage distribution of HV (histologically verified) and DCO (death certificate only) by primary site 2006-2010*
+                        ICD10               Site                                                    Cases                          HV %                 DCO %
+                        C00-96              All sites                                            137143                             88.8                  1.7
+                        C00-14              Mouth, pharynx                                          2444                            97.5                  0.3
+                          C00                 Lip                                                    619                            99.2                  0.2
+                          C01-02              Tongue                                                 460                            98.0                  0.2
+                          C03-06              Mouth, other                                           477                            99.0                  0.2
+                          C07-08              Salivary glands                                        219                            87.7                  0.5
+                          C09-14              Pharynx                                                669                            97.8                  0.4
+                        C15-26              Digestive organs                                      28327                             89.1                  2.7
+                          C15                 Oesophagus                                            1059                            95.8                  1.4
+                          C16                 Stomach                                               2545                            94.9                  1.8
+                          C17                 Small intestine                                        630                            95.9                  1.0
+                          C18                 Colon                                               12228                             95.2                  1.6
+                          C19-21              Rectum, rectosigmoid, anus                            6309                            97.5                  0.6
+                          C22                 Liver                                                  807                            69.0                  7.8
+                          C23-24              Gallbladder, bile ducts                                763                            65.1                  6.7
+                          C25                 Pancreas                                              3454                            58.5                  7.7
+                          C26                 Other digestive organs                                 532                            66.4                 13.5
+                        C30-34, C38         Respiratory organs                                    14132                             77.1                  2.3
+                          C30-31              Nose, sinuses                                          216                            98.6                  0.5
+                          C32                 Larynx, epiglottis                                     588                            97.8                  0.5
+                          C33-34              Lung, trachea                                       13234                             76.0                  2.4
+                          C38                 Mediastinum, pleura (non-mesothelioma)                  94                            59.6                  8.5
+                        C40-41              Bone                                                     248                            96.4                  0.8
+                        C43                 Melanoma of the skin                                    6693                            99.4                  0.1
+                        C44                 Skin, non-melanoma                                      7474                            98.8                  0.1
+                        C45                 Mesothelioma                                             387                            87.6                  0.0
+                        C46                 Kaposi’s sarcoma                                          49                            98.0                  2.0
+                        C47                 Autonomic nervous system                                  66                            98.5                  0.0
+                        C48-49              Soft tissues                                             740                            95.7                  0.5
+                        C50                 Breast                                                13918                             98.1                  0.3
+                        C51-58              Female genital organs                                   7974                            95.1                  1.2
+                          C53                 Cervix uteri                                          1512                            98.5                  0.3
+                          C54                 Corpus uteri                                          3510                            98.8                  0.3
+                          C55                 Uterus, other                                           44                            54.5                 20.5
+                          C56                 Ovary                                                 2232                            87.9                  2.5
+                          C51-52, C57         Other female genital                                   666                            94.9                  2.1
+                          C58                 Placenta                                                10                            50.0                  0.0
+                        C60-63              Male genital organs                                   23027                             96.2                  1.2
+                          C61                 Prostate                                            21329                             96.0                  1.3
+                          C62                 Testis                                                1467                            99.4                  0.1
+                          C60, C63            Other male genital                                     231                            98.3                  0.0
+                        C64-68              Urinary organs                                        10276                             93.7                  1.4
+                          C64                 Kidney excl. renal pelvis                             3289                            87.9                  2.9
+                          C65                 Renal pelvis                                           411                            92.7                  0.7
+                          C66-68              Bladder, ureter, urethra                              6576                            96.7                  0.6
+                        C69                 Eye                                                      297                            50.8                  0.7
+                        C70-72              Central nervous system                                  5215                            60.4                  1.5
+                        C73                 Thyroid gland                                           1228                            95.2                  0.4
+                        C37, C74-75         Other endocrine glands                                  1177                            56.2                  1.4
+                        C39, C76, C80       Other or unspecified                                    1963                            52.4                 12.5
+                        C81-96              Lymphoid and haematopoietic tissue                    11508                             74.8                  2.4
+                          C81                 Hodgkin lymphoma                                       604                            99.3                  0.2
+                          C82-85, C96         Non-Hodgkin lymphoma                                  4338                            96.7                  0.4
+                          C88                 Malignant immunoproliferative diseases                 243                            73.3                  2.1
+                          C90                 Multiple myeloma                                      1807                            56.6                  5.3
+                          C91-95              Leukaemia                                             4516                            57.9                  3.4
+
+
+
+
+                 20    * A list of ICD-10 codes where morphologies are excluded or included is given on page 9 in this report.
+

@@ -1,0 +1,66 @@
+                                                             Cancer in Norway 2020
+
+            Table 5.13: Average annual number of new cases by primary site and five-year period, 1961–2020, males
+
+             ICD-10              Site                             1961–65         1966–70        1971–75            1976–80   1981–85
+
+             C00–96              All sites                           4 606           5 398          6 293             7 418     8 441
+             C00–14              Mouth, pharynx                        187             203            244               239       246
+              C00                 Lip                                   89              99            115               109        91
+              C02–06              Oral cavity                           36              52             54                65        80
+              C07–08              Salivary glands                       13              14             13                14        14
+              C09–10, C01, C14    Oropharynx                            23              14             29                25        27
+              C11                 Nasopharynx                            9               9             12                 8        12
+              C12–13              Hypopharynx                           18              14             21                19        22
+             C15–26              Digestive organs                    1 724           1 863          1 948             2 149     2 358
+              C15                 Oesophagus                            80              77             83                87        87
+              C16                 Stomach                              793             769            661               601       588
+              C17                 Small intestine                       11              18             16                19        31
+              C18                 Colon                                290             357            401               521       648
+              C19–20              Rectum, rectosigmoid                 182             250            310               428       507
+              C21                 Anus                                   7               6              6                 9        12
+              C22                 Liver                                 23              36             55                50        65
+              C23–24              Gallbladder, bile ducts               22              27             28                38        43
+              C25                 Pancreas                             176             218            250               264       299
+              C26                 Other digestive organs               140             106            140               131        78
+             C30–34, C38         Respiratory organs                    451             633            787             1 008     1 193
+              C30–31              Nose, sinuses                         22              21             22                24        22
+              C32                 Larynx, epiglottis                    46              67             70                90       105
+
+
+
+
+Incidence
+              C33–34              Lung, trachea                        373             532            678               874     1 051
+              C38                 Heart, mediastinum and pleura         10              13             17                19        15
+             C40–41              Bone                                   16              17             21                20        24
+             C43                 Melanoma of the skin                   76             103            157               206       254
+             C44                 Skin, non-melanoma                     73              90            177               221       273
+             C45                 Mesothelioma                            3               3              8                19        25
+             C47                 Autonomic nervous system               14              16             11                 9         8
+             C48–49              Soft tissues                           28              39             47                58        47
+             C50                 Breast                                  8               9              9                10        13
+             C60–63              Male genital organs                   930           1 104          1 331             1 607     1 861
+              C61                 Prostate                             840           1 008          1 223             1 475     1 692
+              C62                 Testis                                68              75             85               107       141
+              C60, C63            Other male genital                    23              21             23                26        29
+             C64–68              Urinary organs                        409             500            642               792       928
+              C64                 Kidney (excl. renal pelvis)          124             154            174               199       244
+              C65–68              Urinary tract                        285             346            468               593       684
+             C69                 Eye                                    18              23             18                26        25
+             C70–72              Central nervous system                135             145            161               189       220
+             C73                 Thyroid gland                          23              35             34                43        45
+             C37, C74–75         Other endocrine glands                 10              16             27                27        44
+             C39, C76, C80       Other or unspecified                   85             125            146               181       221
+             C81–96              Lymphoid/haematopoietic tissue        415             474            526               614       655
+              C81                 Hodgkin lymphoma                      52              60             63                67        56
+              C82–86, C96         Non-Hodgkin lymphoma                  98             122            133               159       200
+              C88                 Immunoproliferative disease            0               2              6                 7        10
+              C90                 Multiple myeloma                      83              90            117               149       152
+              C91–95              Leukaemia                            182             201            207               232       237
+
+
+
+
+            44
+
